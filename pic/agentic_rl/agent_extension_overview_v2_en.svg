@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 730" width="1200" height="730" role="img" aria-label="Three-band RLinf architecture matching Unified Session Server Architecture, highlighting the custom Agent layer in violet while built-in components (Rollout Buffer, Session Server, SGLang Router and Servers, Actor, and Weight Sync) are rendered in neutral gray" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+  <defs>
+    <marker id="ag-idx-en-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.2 L 9.5 5 L 0 8.8 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="ag-idx-en-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M 0 1.4 L 9.2 5 L 0 8.6 z" fill="#64748b"/>
+    </marker>
+    <marker id="ag-idx-en-slate-light" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#94a3b8"/>
+    </marker>
+  </defs>
+
+  <!-- White canvas -->
+  <rect x="8" y="8" width="1184" height="714" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="34" y="38" font-size="18.5" font-weight="700" fill="#0f172a">Where Your Agent Code Plugs Into RLinf</text>
+  <text x="34" y="59" font-size="12" fill="#64748b">Same 3-band layout as Unified Session Server Architecture: custom Agent highlighted in purple, built-in components in gray</text>
+
+  <!-- Legend -->
+  <g transform="translate(694, 31)">
+    <rect x="0" y="0" width="13" height="13" rx="3" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+    <text x="19" y="10.5" font-size="11" fill="#334155">Your Agent code</text>
+
+    <rect x="122" y="0" width="13" height="13" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+    <text x="141" y="10.5" font-size="11" fill="#334155">Built-in component</text>
+
+    <line x1="252" y1="6.5" x2="274" y2="6.5" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#ag-idx-en-violet)"/>
+    <text x="280" y="10.5" font-size="11" fill="#334155">Agent call</text>
+
+    <line x1="348" y1="6.5" x2="370" y2="6.5" stroke="#64748b" stroke-width="2" marker-end="url(#ag-idx-en-slate)"/>
+    <text x="376" y="10.5" font-size="11" fill="#334155">Built-in flow</text>
+  </g>
+
+  <!-- ==================== TOP BAR: Runner ==================== -->
+  <rect x="34" y="76" width="1132" height="40" rx="10" fill="#0f172a"/>
+  <text x="54" y="101" font-size="13" font-weight="700" fill="#ffffff">Runner</text>
+  <line x1="116" y1="87" x2="116" y2="105" stroke="#334155" stroke-width="1.2"/>
+  <text x="130" y="100" font-size="11.8" fill="#cbd5e1">Built-in orchestrator · launches unified Session Servers · drives training steps &amp; weight sync</text>
+  <rect x="984" y="85" width="164" height="22" rx="11" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="1066" y="100" text-anchor="middle" font-size="10.8" font-weight="600" fill="#e2e8f0">Built-in · unchanged</text>
+
+  <!-- Subtle runner launch indicators -->
+  <line x1="440" y1="116" x2="440" y2="136" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#ag-idx-en-slate-light)"/>
+  <line x1="848" y1="116" x2="848" y2="136" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#ag-idx-en-slate-light)"/>
+  <line x1="1066" y1="116" x2="1066" y2="136" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3 3" marker-end="url(#ag-idx-en-slate-light)"/>
+
+  <!-- ==================== BAND 1: CONTROL PLANE (Blue plane, gray inner component) ==================== -->
+  <rect x="108" y="140" width="1058" height="70" rx="11" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+  <rect x="108" y="140" width="7" height="70" rx="3.5" fill="#2563eb"/>
+  <text x="128" y="161" font-size="12.5" font-weight="700" fill="#1d4ed8">Control Plane · Head Node (CPU) · Async Agentic</text>
+
+  <rect x="954" y="146" width="198" height="21" rx="10.5" fill="#dbeafe" stroke="#60a5fa" stroke-width="1"/>
+  <text x="1053" y="160" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e40af">Rollout Buffer · built-in</text>
+
+  <rect x="128" y="173" width="1024" height="28" rx="7" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+  <text x="142" y="191" font-size="11" font-weight="700" fill="#475569">Rollout Buffer</text>
+  <text x="242" y="191" font-size="10.8" fill="#64748b">Task Dataset → Admission Limits → Group Filter → Staleness &amp; Batching · metadata &amp; payload refs only</text>
+
+  <!-- ==================== BAND 2: UNIFIED DATA PLANE ==================== -->
+  <rect x="108" y="248" width="1058" height="334" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="108" y="248" width="7" height="334" rx="3.5" fill="#7c3aed"/>
+  <text x="128" y="269" font-size="12.5" font-weight="700" fill="#5b21b6">Unified Data Plane · Rollout Nodes</text>
+
+  <!-- LEFT EXPANDED HERO: YOUR AGENT IMPLEMENTATION (Violet) -->
+  <g>
+    <rect x="129" y="286" width="540" height="286" rx="12" fill="#6d28d9" fill-opacity="0.08"/>
+    <rect x="126" y="282" width="540" height="286" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="2.4"/>
+    <path d="M 126 294 Q 126 282 138 282 L 654 282 Q 666 282 666 294 L 666 316 L 126 316 Z" fill="#5b21b6"/>
+    <text x="142" y="304" font-size="13.5" font-weight="700" fill="#ffffff">Agent Loop &amp; Tools (Your Code)</text>
+
+    <!-- Path 1: White-Box -->
+    <rect x="140" y="326" width="512" height="114" rx="9" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.3"/>
+    <text x="152" y="344" font-size="11.2" font-weight="700" fill="#4c1d95">White-Box Path · In-framework orchestration &amp; token-level mask control</text>
+
+    <rect x="150" y="353" width="270" height="78" rx="7" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+    <text x="162" y="371" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.2" font-weight="700" fill="#4c1d95">MultiAgentLoopWorker</text>
+    <text x="162" y="389" font-size="10.2" fill="#334155">pre_process_query → loop → post_process</text>
+    <text x="162" y="406" font-size="10.2" fill="#334155">@register_toolcall_parser + reward</text>
+    <text x="162" y="423" font-size="9.8" fill="#6d28d9">Sync fixed-batch uses AgentLoopWorker</text>
+
+    <line x1="420" y1="383" x2="444" y2="383" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#ag-idx-en-violet)"/>
+    <line x1="448" y1="403" x2="424" y2="403" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ag-idx-en-violet)"/>
+
+    <rect x="448" y="353" width="194" height="78" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="5 3"/>
+    <text x="460" y="371" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="700" fill="#4c1d95">ToolWorker</text>
+    <text x="632" y="371" text-anchor="end" font-size="9.8" font-weight="700" fill="#6d28d9">Optional</text>
+    <text x="460" y="389" font-size="10.2" fill="#334155">Stateless (search, calc) or</text>
+    <text x="460" y="406" font-size="10.2" fill="#334155">stateful (has_session=True):</text>
+    <text x="460" y="423" font-size="10" fill="#475569">sandboxes, stateful envs</text>
+
+    <!-- Path 2: Black-Box -->
+    <rect x="140" y="450" width="512" height="106" rx="9" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.3"/>
+    <text x="152" y="468" font-size="11.2" font-weight="700" fill="#4c1d95">Black-Box Path · Keep external agent orchestration unchanged</text>
+
+    <rect x="150" y="477" width="234" height="70" rx="7" fill="#ffffff" stroke="#7c3aed" stroke-width="1.4"/>
+    <text x="162" y="495" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.2" font-weight="700" fill="#4c1d95">MultiAgentLoopWorker</text>
+    <text x="162" y="513" font-size="10.3" fill="#334155">Override run_session_trajectory()</text>
+    <text x="162" y="530" font-size="10.2" fill="#6d28d9">Pass session base_url &amp; reward</text>
+
+    <line x1="384" y1="504" x2="408" y2="504" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#ag-idx-en-violet)"/>
+    <line x1="412" y1="522" x2="388" y2="522" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ag-idx-en-violet)"/>
+
+    <rect x="412" y="477" width="230" height="70" rx="7" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="5 3"/>
+    <text x="424" y="495" font-size="11.5" font-weight="700" fill="#4c1d95">Your External Agent</text>
+    <text x="424" y="513" font-size="10.3" fill="#334155">OpenAI SDK, AutoGen, or app</text>
+    <text x="424" y="530" font-size="10.2" fill="#475569">Keeps own prompts &amp; tool loop</text>
+  </g>
+
+  <!-- CENTER-RIGHT BUILT-IN: Session Server + Payload Channels (Neutral Gray) -->
+  <g>
+    <rect x="756" y="282" width="184" height="286" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+    <text x="768" y="306" font-size="12.2" font-weight="700" fill="#334155">Session Server</text>
+    <text x="928" y="306" text-anchor="end" font-size="9.6" font-weight="600" fill="#94a3b8">Built-in</text>
+
+    <text x="768" y="336" font-size="10.4" fill="#475569">• /generate &amp;</text>
+    <text x="776" y="352" font-size="10.4" fill="#475569">/v1/chat/completions</text>
+    <text x="768" y="374" font-size="10.4" fill="#475569">• Group pinning &amp; trace</text>
+    <text x="768" y="396" font-size="10.4" fill="#475569">• Async local writes</text>
+    <text x="768" y="418" font-size="10.4" fill="#475569">• Metadata-only commit</text>
+    <text x="768" y="442" font-size="9.8" fill="#94a3b8">(details omitted)</text>
+
+    <rect x="766" y="470" width="164" height="86" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.3"/>
+    <text x="776" y="492" font-size="11.2" font-weight="700" fill="#334155">Payload Channels</text>
+    <text x="776" y="511" font-size="10.2" fill="#475569">Local on rollout node</text>
+    <text x="776" y="529" font-size="10.2" fill="#475569">Tokens &amp; logprobs</text>
+    <text x="776" y="546" font-size="10" fill="#475569">Filtered groups freed</text>
+  </g>
+
+  <!-- FAR-RIGHT BUILT-IN: SGLang Router + SGLang Servers (Neutral Gray) -->
+  <g>
+    <rect x="984" y="282" width="168" height="92" rx="9" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+    <text x="996" y="304" font-size="12" font-weight="700" fill="#334155">SGLang Router</text>
+    <text x="996" y="323" font-size="10.2" fill="#475569">Shared HTTP proxy</text>
+    <text x="996" y="340" font-size="10.2" fill="#475569">Group-pinned routing</text>
+    <text x="996" y="359" font-size="9.6" fill="#94a3b8">Built-in</text>
+  </g>
+
+  <line x1="1050" y1="374" x2="1050" y2="406" stroke="#64748b" stroke-width="1.8" marker-end="url(#ag-idx-en-slate)"/>
+  <line x1="1086" y1="410" x2="1086" y2="378" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ag-idx-en-slate)"/>
+
+  <g>
+    <rect x="984" y="410" width="168" height="158" rx="9" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+    <text x="996" y="434" font-size="12" font-weight="700" fill="#334155">SGLang Servers</text>
+    <text x="996" y="458" font-size="10.2" fill="#475569">• Rollout generation</text>
+    <text x="996" y="480" font-size="10.2" fill="#475569">• KV prefix reuse</text>
+    <text x="996" y="502" font-size="10.2" fill="#475569">• Pause, sync &amp; resume</text>
+    <text x="996" y="550" font-size="9.6" fill="#94a3b8">Built-in (details omitted)</text>
+  </g>
+
+  <!-- ==================== BAND 3: TRAINING PLANE (Blue plane, gray inner components) ==================== -->
+  <rect x="108" y="622" width="1058" height="84" rx="11" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+  <rect x="108" y="622" width="7" height="84" rx="3.5" fill="#2563eb"/>
+  <text x="128" y="643" font-size="12.5" font-weight="700" fill="#1d4ed8">Training Plane · Actor</text>
+
+  <rect x="296" y="628" width="336" height="21" rx="10.5" fill="#dbeafe" stroke="#60a5fa" stroke-width="1"/>
+  <text x="464" y="642" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e40af">Built-in · details in Session Server Architecture</text>
+
+  <rect x="128" y="656" width="796" height="40" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+  <text x="144" y="681" font-size="11.5" font-weight="700" fill="#334155">Actor</text>
+  <text x="192" y="681" font-size="10.8" fill="#475569">Pulls accepted payloads from Payload Channels · balances DP · updates policy weights</text>
+
+  <line x1="924" y1="676" x2="980" y2="676" stroke="#64748b" stroke-width="2" marker-end="url(#ag-idx-en-slate)"/>
+
+  <rect x="984" y="656" width="168" height="40" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+  <text x="1068" y="680" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Weight Sync (v→v+1)</text>
+
+  <!-- ==================== INTER-COMPONENT ARROWS ==================== -->
+
+  <!-- Band 1 -> Agent Loop (Dispatch groups, placed at x=440 clear of Band 2 title) -->
+  <line x1="440" y1="210" x2="440" y2="278" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#ag-idx-en-violet)"/>
+  <rect x="374" y="218" width="132" height="22" rx="11" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.2"/>
+  <text x="440" y="233" text-anchor="middle" font-size="10.8" font-weight="700" fill="#5b21b6">Dispatch groups</text>
+
+  <!-- Agent Loop <-> Session Server (Agent HTTP call in violet) -->
+  <line x1="666" y1="404" x2="752" y2="404" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#ag-idx-en-violet)"/>
+  <text x="711" y="394" text-anchor="middle" font-size="10.2" font-weight="700" fill="#5b21b6">HTTP</text>
+  <line x1="756" y1="434" x2="670" y2="434" stroke="#7c3aed" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ag-idx-en-violet)"/>
+  <text x="711" y="450" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6d28d9">/generate &amp;</text>
+  <text x="711" y="463" text-anchor="middle" font-size="9.5" font-weight="600" fill="#6d28d9">/v1/chat</text>
+
+  <!-- Session Server <-> SGLang Router (Built-in flow in gray) -->
+  <line x1="940" y1="318" x2="980" y2="318" stroke="#64748b" stroke-width="1.8" marker-end="url(#ag-idx-en-slate)"/>
+  <text x="962" y="310" text-anchor="middle" font-size="9.5" font-weight="600" fill="#64748b">HTTP</text>
+  <line x1="984" y1="342" x2="944" y2="342" stroke="#64748b" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ag-idx-en-slate)"/>
+
+  <!-- Session Server -> Rollout Buffer (Built-in flow in gray) -->
+  <line x1="848" y1="282" x2="848" y2="214" stroke="#64748b" stroke-width="2" marker-end="url(#ag-idx-en-slate)"/>
+  <rect x="778" y="218" width="140" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="848" y="233" text-anchor="middle" font-size="10.8" font-weight="600" fill="#475569">Commit metadata</text>
+
+  <!-- Rollout Buffer -> Actor (Built-in flow in gray) -->
+  <path d="M 108 175 L 56 175 L 56 676 L 124 676" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#ag-idx-en-slate)"/>
+  <rect x="18" y="396" width="76" height="54" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="56" y="416" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">Accepted</text>
+  <text x="56" y="432" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">batch</text>
+  <text x="56" y="445" text-anchor="middle" font-size="9.5" fill="#64748b">metadata</text>
+
+  <!-- Payload Channels -> Actor (Built-in flow in gray) -->
+  <line x1="848" y1="556" x2="848" y2="652" stroke="#64748b" stroke-width="2" marker-end="url(#ag-idx-en-slate)"/>
+  <rect x="758" y="591" width="180" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="848" y="606" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">Pull accepted payloads</text>
+
+  <!-- Weight Sync -> SGLang Servers (Built-in flow in gray) -->
+  <line x1="1068" y1="656" x2="1068" y2="572" stroke="#64748b" stroke-width="2" marker-end="url(#ag-idx-en-slate)"/>
+  <rect x="1010" y="591" width="116" height="22" rx="11" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="1068" y="606" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">Sync weights</text>
+</svg>
