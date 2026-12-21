@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 288" width="960" height="288" role="img" aria-label="向 RLinf 接入 Env 的四条开发路径：单实例 Env、多进程 BatchVectorEnv、原生批量 VectorEnv 与外部 OpenEnvAdapter，统一接入 EnvRegistry 与 EnvServer">
+  <defs>
+    <marker id="edp-zh-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .hdr { font-size: 12.5px; font-weight: 700; fill: #ffffff; }
+      .item { font-size: 11.2px; fill: #1e293b; }
+      .pill { font-size: 10.2px; font-weight: 600; }
+      .bar-t { font-size: 12px; font-weight: 700; fill: #0f172a; }
+      .bar-s { font-size: 11px; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect x="2" y="2" width="956" height="284" rx="14" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Card 1: Single-Instance Env -->
+  <rect x="20" y="16" width="216" height="134" rx="11" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
+  <rect x="20" y="16" width="216" height="32" rx="11" fill="#2563eb"/>
+  <rect x="20" y="36" width="216" height="12" fill="#2563eb"/>
+  <text x="128" y="37" text-anchor="middle" class="t hdr">1. 单实例 Env</text>
+  <text x="32" y="68" class="t item">• 继承 Env（reset / step）</text>
+  <text x="32" y="87" class="t item">• 1 个对象负责 1 条轨迹</text>
+  <text x="32" y="106" class="t item">• 可选 evaluate / on_release</text>
+  <rect x="32" y="118" width="192" height="22" rx="11" fill="#eff6ff"/>
+  <text x="128" y="133" text-anchor="middle" class="t pill" fill="#1d4ed8">Agent · 代码 · 交互任务</text>
+
+  <!-- Card 2: Multi-Process CPU Env -->
+  <rect x="254" y="16" width="216" height="134" rx="11" fill="#ffffff" stroke="#a5f3fc" stroke-width="1.5"/>
+  <rect x="254" y="16" width="216" height="32" rx="11" fill="#0891b2"/>
+  <rect x="254" y="36" width="216" height="12" fill="#0891b2"/>
+  <text x="362" y="37" text-anchor="middle" class="t hdr">2. 多进程并行 CPU Env</text>
+  <text x="266" y="68" class="t item">• 用 BatchVectorEnv 包装</text>
+  <text x="266" y="87" class="t item">• N 路子进程 + 本地共享内存 IPC</text>
+  <text x="266" y="106" class="t item">• vec[i] · on(ids) · per_env</text>
+  <rect x="266" y="118" width="192" height="22" rx="11" fill="#ecfeff"/>
+  <text x="362" y="133" text-anchor="middle" class="t pill" fill="#0e7490">MuJoCo · LIBERO · CALVIN</text>
+
+  <!-- Card 3: Native Batched Env -->
+  <rect x="488" y="16" width="216" height="134" rx="11" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5"/>
+  <rect x="488" y="16" width="216" height="32" rx="11" fill="#059669"/>
+  <rect x="488" y="36" width="216" height="12" fill="#059669"/>
+  <text x="596" y="37" text-anchor="middle" class="t hdr">3. 原生批量模拟器 Env</text>
+  <text x="500" y="68" class="t item">• 继承 VectorEnv / gym.Env</text>
+  <text x="500" y="87" class="t item">• 单次同步步进 num_envs 路</text>
+  <text x="500" y="106" class="t item">• prepare_actions / get_state</text>
+  <rect x="500" y="118" width="192" height="22" rx="11" fill="#ecfdf5"/>
+  <text x="596" y="133" text-anchor="middle" class="t pill" fill="#047857">ManiSkill · IsaacLab · GPU</text>
+
+  <!-- Card 4: External OpenEnv -->
+  <rect x="722" y="16" width="218" height="134" rx="11" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.5"/>
+  <rect x="722" y="16" width="218" height="32" rx="11" fill="#7c3aed"/>
+  <rect x="722" y="36" width="218" height="12" fill="#7c3aed"/>
+  <text x="831" y="37" text-anchor="middle" class="t hdr">4. 外部 OpenEnv 服务</text>
+  <text x="734" y="68" class="t item">• OpenEnvAdapter + openenv.yaml</text>
+  <text x="734" y="87" class="t item">• 直接复用已有 HTTP / MCP 接口</text>
+  <text x="734" y="106" class="t item">• 无需重写模拟器代码</text>
+  <rect x="734" y="118" width="194" height="22" rx="11" fill="#f5f3ff"/>
+  <text x="831" y="133" text-anchor="middle" class="t pill" fill="#6d28d9">OpenEnv · 远程服务</text>
+
+  <!-- Connectors down to Registry -->
+  <line x1="128" y1="150" x2="128" y2="173" stroke="#64748b" stroke-width="1.5" marker-end="url(#edp-zh-arrow)"/>
+  <line x1="362" y1="150" x2="362" y2="173" stroke="#64748b" stroke-width="1.5" marker-end="url(#edp-zh-arrow)"/>
+  <line x1="596" y1="150" x2="596" y2="173" stroke="#64748b" stroke-width="1.5" marker-end="url(#edp-zh-arrow)"/>
+  <line x1="831" y1="150" x2="831" y2="173" stroke="#64748b" stroke-width="1.5" marker-end="url(#edp-zh-arrow)"/>
+
+  <!-- Middle Bar: Unified Registration -->
+  <rect x="20" y="177" width="920" height="44" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="480" y="196" text-anchor="middle" class="t bar-t">EnvRegistry 统一注册  —  直接运行：EnvServer(MyEnv)  ·  仓库外：@register_env / manifest.yaml  ·  内置：BuiltinEnvCatalog</text>
+  <text x="480" y="213" text-anchor="middle" class="t bar-s">内部已使用 BatchVectorEnv 时声明 manages_subprocesses=True，服务端直接透传进程配置而不二次嵌套</text>
+
+  <!-- Connector down to Runtime -->
+  <line x1="480" y1="221" x2="480" y2="238" stroke="#64748b" stroke-width="1.5" marker-end="url(#edp-zh-arrow)"/>
+
+  <!-- Bottom Bar: Unified Runtime -->
+  <rect x="20" y="242" width="920" height="30" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="480" y="261" text-anchor="middle" class="t bar-s" style="font-weight:600;fill:#1e293b;">EnvServer 与 EnvClient   →   独立 Python 脚本  ·  rlinf env serve  ·  rlinf train（自动切换共享内存 · CUDA IPC · CCL）</text>
+</svg>

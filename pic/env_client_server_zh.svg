@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 404" width="960" height="404" role="img" aria-label="RLinf 环境服务架构：客户端句柄与托管实例一对一绑定，统一支持单实例任务、BatchVectorEnv 多进程 CPU 模拟器与原生批量 GPU 模拟器">
+  <defs>
+    <marker id="ecs-zh-arrow-end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="ecs-zh-arrow-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 10 1 L 2 5 L 10 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="ecs-zh-arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#0891b2"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .core-t { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .core-s { font-size: 11.5px; fill: #475569; }
+      .title { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 11px; fill: #475569; }
+      .chip-l { font-size: 10.5px; font-weight: 600; fill: #1e293b; }
+      .chip-w { font-size: 10.5px; font-weight: 700; fill: #ffffff; }
+      .mini-t { font-size: 10.5px; font-weight: 700; fill: #0f172a; }
+      .mini-s { font-size: 9.8px; fill: #475569; }
+      .pill { font-size: 10.5px; font-weight: 600; }
+      .trans { font-size: 10.5px; font-weight: 600; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect x="2" y="2" width="956" height="400" rx="14" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Top Client Bar -->
+  <rect x="20" y="16" width="920" height="48" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="480" y="36" text-anchor="middle" class="t core-t">EnvClient 客户端（异步 / 同步 · client[i] 按索引绑定 · 独立脚本或 RLinf EnvWorker）</text>
+  <text x="480" y="54" text-anchor="middle" class="t core-s">每个活跃客户端句柄独占 EnvServer 上的 1 个托管实例（严格 1 : 1 对应）</text>
+
+  <!-- Vertical Transport Connectors -->
+  <line x1="168" y1="68" x2="168" y2="114" stroke="#64748b" stroke-width="1.6" marker-start="url(#ecs-zh-arrow-start)" marker-end="url(#ecs-zh-arrow-end)"/>
+  <line x1="480" y1="68" x2="480" y2="114" stroke="#64748b" stroke-width="1.6" marker-start="url(#ecs-zh-arrow-start)" marker-end="url(#ecs-zh-arrow-end)"/>
+  <line x1="792" y1="68" x2="792" y2="114" stroke="#64748b" stroke-width="1.6" marker-start="url(#ecs-zh-arrow-start)" marker-end="url(#ecs-zh-arrow-end)"/>
+
+  <!-- Transport Pill -->
+  <rect x="110" y="78" width="740" height="26" rx="13" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="480" y="95" text-anchor="middle" class="t trans">HTTP / JSON（OpenEnv）  ·   二进制 WebSocket（轻量 Python）  ·   张量直连（共享内存 · CUDA IPC · CCL · TCP）</text>
+
+  <!-- Col 1: Single-Instance Tasks -->
+  <rect x="20" y="118" width="296" height="232" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="20" y="118" width="296" height="6" rx="3" fill="#2563eb"/>
+  <text x="36" y="146" class="t title">1. 单实例任务</text>
+  <text x="36" y="164" class="t sub">num_envs=4  →  4 个实例，共 4 个环境</text>
+
+  <rect x="34" y="176" width="268" height="130" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <!-- Row 0 -->
+  <rect x="44" y="186" width="80" height="22" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="84" y="201" text-anchor="middle" class="t chip-l">句柄 0</text>
+  <line x1="129" y1="197" x2="158" y2="197" stroke="#64748b" stroke-width="1.4" marker-start="url(#ecs-zh-arrow-start)" marker-end="url(#ecs-zh-arrow-end)"/>
+  <rect x="163" y="186" width="129" height="22" rx="5" fill="#2563eb"/>
+  <text x="227.5" y="201" text-anchor="middle" class="t chip-w">实例 0（1 个环境）</text>
+  <!-- Row 1 -->
+  <rect x="44" y="216" width="80" height="22" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="84" y="231" text-anchor="middle" class="t chip-l">句柄 1</text>
+  <line x1="129" y1="227" x2="158" y2="227" stroke="#64748b" stroke-width="1.4" marker-start="url(#ecs-zh-arrow-start)" marker-end="url(#ecs-zh-arrow-end)"/>
+  <rect x="163" y="216" width="129" height="22" rx="5" fill="#2563eb"/>
+  <text x="227.5" y="231" text-anchor="middle" class="t chip-w">实例 1（1 个环境）</text>
+  <!-- Row 2 -->
+  <rect x="44" y="246" width="80" height="22" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="84" y="261" text-anchor="middle" class="t chip-l">句柄 2</text>
+  <line x1="129" y1="257" x2="158" y2="257" stroke="#64748b" stroke-width="1.4" marker-start="url(#ecs-zh-arrow-start)" marker-end="url(#ecs-zh-arrow-end)"/>
+  <rect x="163" y="246" width="129" height="22" rx="5" fill="#2563eb"/>
+  <text x="227.5" y="261" text-anchor="middle" class="t chip-w">实例 2（1 个环境）</text>
+  <!-- Row 3 -->
+  <rect x="44" y="276" width="80" height="22" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="84" y="291" text-anchor="middle" class="t chip-l">句柄 3</text>
+  <line x1="129" y1="287" x2="158" y2="287" stroke="#64748b" stroke-width="1.4" marker-start="url(#ecs-zh-arrow-start)" marker-end="url(#ecs-zh-arrow-end)"/>
+  <rect x="163" y="276" width="129" height="22" rx="5" fill="#2563eb"/>
+  <text x="227.5" y="291" text-anchor="middle" class="t chip-w">实例 3（1 个环境）</text>
+
+  <rect x="34" y="316" width="268" height="22" rx="11" fill="#eff6ff"/>
+  <text x="168" y="331" text-anchor="middle" class="t pill" fill="#1d4ed8">Agent · 代码 · 网页 · 每实例 1 环境</text>
+
+  <!-- Col 2: Multi-Process CPU Simulators -->
+  <rect x="332" y="118" width="296" height="232" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="332" y="118" width="296" height="6" rx="3" fill="#0891b2"/>
+  <text x="348" y="146" class="t title">2. 多进程 CPU 模拟器</text>
+  <text x="348" y="164" class="t sub">BatchVectorEnv  →  1 个实例，N 个子进程</text>
+
+  <rect x="346" y="176" width="268" height="130" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <!-- Handle 0 <-> BatchVectorEnv -->
+  <rect x="356" y="186" width="66" height="24" rx="5" fill="#ecfeff" stroke="#67e8f9" stroke-width="1"/>
+  <text x="389" y="202" text-anchor="middle" class="t chip-l">句柄 0</text>
+  <line x1="427" y1="198" x2="451" y2="198" stroke="#64748b" stroke-width="1.4" marker-start="url(#ecs-zh-arrow-start)" marker-end="url(#ecs-zh-arrow-end)"/>
+  <rect x="456" y="186" width="148" height="24" rx="5" fill="#0891b2"/>
+  <text x="530" y="202" text-anchor="middle" class="t chip-w">实例 0：BatchVectorEnv</text>
+
+  <!-- Fan-out bus -->
+  <line x1="530" y1="210" x2="530" y2="232" stroke="#0891b2" stroke-width="1.5"/>
+  <line x1="394" y1="232" x2="566" y2="232" stroke="#0891b2" stroke-width="1.5"/>
+  <line x1="394" y1="232" x2="394" y2="249" stroke="#0891b2" stroke-width="1.5" marker-end="url(#ecs-zh-arrow-cyan)"/>
+  <line x1="480" y1="232" x2="480" y2="249" stroke="#0891b2" stroke-width="1.5" marker-end="url(#ecs-zh-arrow-cyan)"/>
+  <line x1="566" y1="232" x2="566" y2="249" stroke="#0891b2" stroke-width="1.5" marker-end="url(#ecs-zh-arrow-cyan)"/>
+  <rect x="356" y="216" width="108" height="14" rx="7" fill="#ecfeff"/>
+  <text x="410" y="226" text-anchor="middle" class="t mini-s" style="font-weight:600;fill:#0e7490;">本地共享内存 IPC</text>
+
+  <!-- 3 Worker boxes -->
+  <rect x="356" y="253" width="76" height="43" rx="6" fill="#ffffff" stroke="#67e8f9" stroke-width="1.2"/>
+  <text x="394" y="271" text-anchor="middle" class="t mini-t">子进程 0</text>
+  <text x="394" y="287" text-anchor="middle" class="t mini-s">1 CPU 场景</text>
+
+  <rect x="442" y="253" width="76" height="43" rx="6" fill="#ffffff" stroke="#67e8f9" stroke-width="1.2"/>
+  <text x="480" y="271" text-anchor="middle" class="t mini-t">子进程 1</text>
+  <text x="480" y="287" text-anchor="middle" class="t mini-s">1 CPU 场景</text>
+
+  <rect x="528" y="253" width="76" height="43" rx="6" fill="#ffffff" stroke="#67e8f9" stroke-width="1.2"/>
+  <text x="566" y="271" text-anchor="middle" class="t mini-t">子进程 N-1</text>
+  <text x="566" y="287" text-anchor="middle" class="t mini-s">1 CPU 场景</text>
+
+  <rect x="346" y="316" width="268" height="22" rx="11" fill="#ecfeff"/>
+  <text x="480" y="331" text-anchor="middle" class="t pill" fill="#0e7490">LIBERO · CALVIN · RoboCasa</text>
+
+  <!-- Col 3: Native Batched GPU Simulators -->
+  <rect x="644" y="118" width="296" height="232" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="644" y="118" width="296" height="6" rx="3" fill="#059669"/>
+  <text x="660" y="146" class="t title">3. 原生批量 GPU 模拟器</text>
+  <text x="660" y="164" class="t sub">num_envs=[32, 32]  →  2 个实例，共 64 个环境</text>
+
+  <rect x="658" y="176" width="268" height="130" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <!-- Shared GPU Context container -->
+  <rect x="776" y="185" width="140" height="112" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="846" y="289" text-anchor="middle" class="t mini-s" style="font-weight:600;fill:#047857;">共享同一 GPU 上下文</text>
+
+  <!-- Stage 0 -->
+  <rect x="668" y="196" width="72" height="28" rx="5" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="704" y="214" text-anchor="middle" class="t chip-l">句柄 0</text>
+  <line x1="745" y1="210" x2="779" y2="210" stroke="#64748b" stroke-width="1.4" marker-start="url(#ecs-zh-arrow-start)" marker-end="url(#ecs-zh-arrow-end)"/>
+  <rect x="784" y="196" width="124" height="28" rx="5" fill="#059669"/>
+  <text x="846" y="214" text-anchor="middle" class="t chip-w">实例 0（32 环境）</text>
+
+  <!-- Stage 1 -->
+  <rect x="668" y="240" width="72" height="28" rx="5" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="704" y="258" text-anchor="middle" class="t chip-l">句柄 1</text>
+  <line x1="745" y1="254" x2="779" y2="254" stroke="#64748b" stroke-width="1.4" marker-start="url(#ecs-zh-arrow-start)" marker-end="url(#ecs-zh-arrow-end)"/>
+  <rect x="784" y="240" width="124" height="28" rx="5" fill="#059669"/>
+  <text x="846" y="258" text-anchor="middle" class="t chip-w">实例 1（32 环境）</text>
+
+  <rect x="658" y="316" width="268" height="22" rx="11" fill="#ecfdf5"/>
+  <text x="792" y="331" text-anchor="middle" class="t pill" fill="#047857">ManiSkill · IsaacLab · 多阶段共享显存</text>
+
+  <!-- Bottom Multi-Node Strip -->
+  <rect x="20" y="362" width="920" height="28" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="480" y="380" text-anchor="middle" class="t sub">多机集群（--cluster）：Head 仅提供全局实例表  →  各 client[i] 与对应节点分片直连收发张量，数据不经 Head 转发</text>
+</svg>
