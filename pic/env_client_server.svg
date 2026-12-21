@@ -1,148 +1,114 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 404" width="960" height="404" role="img" aria-label="RLinf Environment Server architecture: client handles map one-to-one to hosted instances across single-instance tasks, multi-process CPU simulators via BatchVectorEnv, and native batched GPU simulators">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 286" width="960" height="286" role="img" aria-label="One-to-one mapping between client handles and hosted instances across single-instance tasks, BatchVectorEnv CPU simulators, and batched GPU simulators">
   <defs>
-    <marker id="ecs-arrow-end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
-      <path d="M 0 1 L 8 5 L 0 9 z" fill="#64748b"/>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1.2 L 8 5 L 0 8.8 z" fill="#64748b"/>
     </marker>
-    <marker id="ecs-arrow-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
-      <path d="M 10 1 L 2 5 L 10 9 z" fill="#64748b"/>
+    <marker id="arr-l" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 10 1.2 L 2 5 L 10 8.8 z" fill="#64748b"/>
     </marker>
-    <marker id="ecs-arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <path d="M 0 1 L 8 5 L 0 9 z" fill="#0891b2"/>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1.2 L 8 5 L 0 8.8 z" fill="#0891b2"/>
     </marker>
     <style>
       .t { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-      .core-t { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
-      .core-s { font-size: 11.5px; fill: #475569; }
-      .title { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
-      .sub { font-size: 11px; fill: #475569; }
-      .chip-l { font-size: 10.5px; font-weight: 600; fill: #1e293b; }
-      .chip-w { font-size: 10.5px; font-weight: 700; fill: #ffffff; }
-      .mini-t { font-size: 10.5px; font-weight: 700; fill: #0f172a; }
-      .mini-s { font-size: 9.8px; fill: #475569; }
-      .pill { font-size: 10.5px; font-weight: 600; }
-      .trans { font-size: 10.5px; font-weight: 600; fill: #334155; }
+      .title { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 11.5px; fill: #475569; }
+      .lbl { font-size: 10.5px; font-weight: 600; fill: #1e293b; }
+      .lbl-w { font-size: 10.5px; font-weight: 700; fill: #ffffff; }
+      .lbl-ws { font-size: 9.2px; font-weight: 600; fill: #e0f2fe; }
+      .mini { font-size: 10px; font-weight: 600; }
+      .foot { font-size: 11px; fill: #64748b; }
     </style>
   </defs>
 
-  <rect x="2" y="2" width="956" height="400" rx="14" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="2" y="2" width="956" height="282" rx="14" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
 
-  <!-- Top Client Bar -->
-  <rect x="20" y="16" width="920" height="48" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="480" y="36" text-anchor="middle" class="t core-t">EnvClient  (Async / Sync · client[i] Indexing · Standalone Python or RLinf EnvWorker)</text>
-  <text x="480" y="54" text-anchor="middle" class="t core-s">Each active client handle exclusively occupies one hosted instance on EnvServer (1 : 1 mapping)</text>
+  <!-- Panel 1: Single-Instance -->
+  <rect x="18" y="16" width="296" height="254" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="18" y="16" width="296" height="6" rx="3" fill="#2563eb"/>
+  <text x="34" y="44" class="t title">Single-Instance</text>
+  <text x="34" y="62" class="t sub">num_envs = 4 (4 instances, 1 env each)</text>
 
-  <!-- Vertical Transport Connectors -->
-  <line x1="168" y1="68" x2="168" y2="114" stroke="#64748b" stroke-width="1.6" marker-start="url(#ecs-arrow-start)" marker-end="url(#ecs-arrow-end)"/>
-  <line x1="480" y1="68" x2="480" y2="114" stroke="#64748b" stroke-width="1.6" marker-start="url(#ecs-arrow-start)" marker-end="url(#ecs-arrow-end)"/>
-  <line x1="792" y1="68" x2="792" y2="114" stroke="#64748b" stroke-width="1.6" marker-start="url(#ecs-arrow-start)" marker-end="url(#ecs-arrow-end)"/>
+  <rect x="34" y="76" width="264" height="154" rx="9" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="46" y="88" width="74" height="24" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.1"/>
+  <text x="83" y="104" text-anchor="middle" class="t lbl">Client 0</text>
+  <line x1="125" y1="100" x2="155" y2="100" stroke="#64748b" stroke-width="1.5" marker-start="url(#arr-l)" marker-end="url(#arr-r)"/>
+  <rect x="160" y="88" width="126" height="24" rx="6" fill="#2563eb"/>
+  <text x="223" y="104" text-anchor="middle" class="t lbl-w">Inst 0 (1 env)</text>
 
-  <!-- Transport Pill -->
-  <rect x="110" y="78" width="740" height="26" rx="13" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
-  <text x="480" y="95" text-anchor="middle" class="t trans">HTTP / JSON (OpenEnv)   ·   Binary WebSocket (Lightweight Python)   ·   Direct Tensor Path (SHM · CUDA IPC · CCL · TCP)</text>
+  <rect x="46" y="122" width="74" height="24" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.1"/>
+  <text x="83" y="138" text-anchor="middle" class="t lbl">Client 1</text>
+  <line x1="125" y1="134" x2="155" y2="134" stroke="#64748b" stroke-width="1.5" marker-start="url(#arr-l)" marker-end="url(#arr-r)"/>
+  <rect x="160" y="122" width="126" height="24" rx="6" fill="#2563eb"/>
+  <text x="223" y="138" text-anchor="middle" class="t lbl-w">Inst 1 (1 env)</text>
 
-  <!-- Col 1: Single-Instance Tasks -->
-  <rect x="20" y="118" width="296" height="232" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <rect x="20" y="118" width="296" height="6" rx="3" fill="#2563eb"/>
-  <text x="36" y="146" class="t title">1. Single-Instance Tasks</text>
-  <text x="36" y="164" class="t sub">num_envs=4  →  4 instances, 4 total envs</text>
+  <rect x="46" y="156" width="74" height="24" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.1"/>
+  <text x="83" y="172" text-anchor="middle" class="t lbl">Client 2</text>
+  <line x1="125" y1="168" x2="155" y2="168" stroke="#64748b" stroke-width="1.5" marker-start="url(#arr-l)" marker-end="url(#arr-r)"/>
+  <rect x="160" y="156" width="126" height="24" rx="6" fill="#2563eb"/>
+  <text x="223" y="172" text-anchor="middle" class="t lbl-w">Inst 2 (1 env)</text>
 
-  <rect x="34" y="176" width="268" height="130" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <!-- Row 0 -->
-  <rect x="44" y="186" width="84" height="22" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
-  <text x="86" y="201" text-anchor="middle" class="t chip-l">Handle 0</text>
-  <line x1="133" y1="197" x2="162" y2="197" stroke="#64748b" stroke-width="1.4" marker-start="url(#ecs-arrow-start)" marker-end="url(#ecs-arrow-end)"/>
-  <rect x="167" y="186" width="125" height="22" rx="5" fill="#2563eb"/>
-  <text x="229.5" y="201" text-anchor="middle" class="t chip-w">Instance 0 (1 env)</text>
-  <!-- Row 1 -->
-  <rect x="44" y="216" width="84" height="22" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
-  <text x="86" y="231" text-anchor="middle" class="t chip-l">Handle 1</text>
-  <line x1="133" y1="227" x2="162" y2="227" stroke="#64748b" stroke-width="1.4" marker-start="url(#ecs-arrow-start)" marker-end="url(#ecs-arrow-end)"/>
-  <rect x="167" y="216" width="125" height="22" rx="5" fill="#2563eb"/>
-  <text x="229.5" y="231" text-anchor="middle" class="t chip-w">Instance 1 (1 env)</text>
-  <!-- Row 2 -->
-  <rect x="44" y="246" width="84" height="22" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
-  <text x="86" y="261" text-anchor="middle" class="t chip-l">Handle 2</text>
-  <line x1="133" y1="257" x2="162" y2="257" stroke="#64748b" stroke-width="1.4" marker-start="url(#ecs-arrow-start)" marker-end="url(#ecs-arrow-end)"/>
-  <rect x="167" y="246" width="125" height="22" rx="5" fill="#2563eb"/>
-  <text x="229.5" y="261" text-anchor="middle" class="t chip-w">Instance 2 (1 env)</text>
-  <!-- Row 3 -->
-  <rect x="44" y="276" width="84" height="22" rx="5" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
-  <text x="86" y="291" text-anchor="middle" class="t chip-l">Handle 3</text>
-  <line x1="133" y1="287" x2="162" y2="287" stroke="#64748b" stroke-width="1.4" marker-start="url(#ecs-arrow-start)" marker-end="url(#ecs-arrow-end)"/>
-  <rect x="167" y="276" width="125" height="22" rx="5" fill="#2563eb"/>
-  <text x="229.5" y="291" text-anchor="middle" class="t chip-w">Instance 3 (1 env)</text>
+  <rect x="46" y="190" width="74" height="24" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.1"/>
+  <text x="83" y="206" text-anchor="middle" class="t lbl">Client 3</text>
+  <line x1="125" y1="202" x2="155" y2="202" stroke="#64748b" stroke-width="1.5" marker-start="url(#arr-l)" marker-end="url(#arr-r)"/>
+  <rect x="160" y="190" width="126" height="24" rx="6" fill="#2563eb"/>
+  <text x="223" y="206" text-anchor="middle" class="t lbl-w">Inst 3 (1 env)</text>
 
-  <rect x="34" y="316" width="268" height="22" rx="11" fill="#eff6ff"/>
-  <text x="168" y="331" text-anchor="middle" class="t pill" fill="#1d4ed8">Agent · Coding · Web · 1 env / instance</text>
+  <text x="166" y="253" text-anchor="middle" class="t foot">e.g. Agent and coding tasks</text>
 
-  <!-- Col 2: Multi-Process CPU Simulators -->
-  <rect x="332" y="118" width="296" height="232" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <rect x="332" y="118" width="296" height="6" rx="3" fill="#0891b2"/>
-  <text x="348" y="146" class="t title">2. Multi-Process CPU Simulators</text>
-  <text x="348" y="164" class="t sub">BatchVectorEnv  →  1 instance, N workers</text>
+  <!-- Panel 2: Multi-Process CPU (BatchVectorEnv) -->
+  <rect x="332" y="16" width="296" height="254" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="332" y="16" width="296" height="6" rx="3" fill="#0891b2"/>
+  <text x="348" y="44" class="t title">Multi-Process CPU</text>
+  <text x="348" y="62" class="t sub">1 BatchVectorEnv, 4 subprocesses</text>
 
-  <rect x="346" y="176" width="268" height="130" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <!-- Handle 0 <-> BatchVectorEnv -->
-  <rect x="356" y="186" width="76" height="24" rx="5" fill="#ecfeff" stroke="#67e8f9" stroke-width="1"/>
-  <text x="394" y="202" text-anchor="middle" class="t chip-l">Handle 0</text>
-  <line x1="437" y1="198" x2="462" y2="198" stroke="#64748b" stroke-width="1.4" marker-start="url(#ecs-arrow-start)" marker-end="url(#ecs-arrow-end)"/>
-  <rect x="467" y="186" width="137" height="24" rx="5" fill="#0891b2"/>
-  <text x="535.5" y="202" text-anchor="middle" class="t chip-w">Inst 0: BatchVectorEnv</text>
+  <rect x="348" y="76" width="264" height="154" rx="9" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="356" y="139" width="54" height="28" rx="6" fill="#ecfeff" stroke="#67e8f9" stroke-width="1.1"/>
+  <text x="383" y="157" text-anchor="middle" class="t lbl">Client 0</text>
 
-  <!-- Fan-out bus -->
-  <line x1="535" y1="210" x2="535" y2="232" stroke="#0891b2" stroke-width="1.5"/>
-  <line x1="394" y1="232" x2="566" y2="232" stroke="#0891b2" stroke-width="1.5"/>
-  <line x1="394" y1="232" x2="394" y2="249" stroke="#0891b2" stroke-width="1.5" marker-end="url(#ecs-arrow-cyan)"/>
-  <line x1="480" y1="232" x2="480" y2="249" stroke="#0891b2" stroke-width="1.5" marker-end="url(#ecs-arrow-cyan)"/>
-  <line x1="566" y1="232" x2="566" y2="249" stroke="#0891b2" stroke-width="1.5" marker-end="url(#ecs-arrow-cyan)"/>
-  <rect x="356" y="216" width="104" height="14" rx="7" fill="#ecfeff"/>
-  <text x="408" y="226" text-anchor="middle" class="t mini-s" style="font-weight:600;fill:#0e7490;">Local SHM IPC</text>
+  <line x1="414" y1="153" x2="430" y2="153" stroke="#64748b" stroke-width="1.5" marker-start="url(#arr-l)" marker-end="url(#arr-r)"/>
 
-  <!-- 3 Worker boxes -->
-  <rect x="356" y="253" width="76" height="43" rx="6" fill="#ffffff" stroke="#67e8f9" stroke-width="1.2"/>
-  <text x="394" y="271" text-anchor="middle" class="t mini-t">Worker 0</text>
-  <text x="394" y="287" text-anchor="middle" class="t mini-s">1 CPU scene</text>
+  <rect x="434" y="129" width="84" height="48" rx="7" fill="#0891b2"/>
+  <text x="476" y="149" text-anchor="middle" class="t lbl-w">Inst 0</text>
+  <text x="476" y="164" text-anchor="middle" class="t lbl-ws">BatchVectorEnv</text>
 
-  <rect x="442" y="253" width="76" height="43" rx="6" fill="#ffffff" stroke="#67e8f9" stroke-width="1.2"/>
-  <text x="480" y="271" text-anchor="middle" class="t mini-t">Worker 1</text>
-  <text x="480" y="287" text-anchor="middle" class="t mini-s">1 CPU scene</text>
+  <path d="M 518 141 C 530 141, 528 100, 542 100" fill="none" stroke="#0891b2" stroke-width="1.5" marker-end="url(#arr-cyan)"/>
+  <path d="M 518 149 C 530 149, 528 134, 542 134" fill="none" stroke="#0891b2" stroke-width="1.5" marker-end="url(#arr-cyan)"/>
+  <path d="M 518 157 C 530 157, 528 168, 542 168" fill="none" stroke="#0891b2" stroke-width="1.5" marker-end="url(#arr-cyan)"/>
+  <path d="M 518 165 C 530 165, 528 202, 542 202" fill="none" stroke="#0891b2" stroke-width="1.5" marker-end="url(#arr-cyan)"/>
 
-  <rect x="528" y="253" width="76" height="43" rx="6" fill="#ffffff" stroke="#67e8f9" stroke-width="1.2"/>
-  <text x="566" y="271" text-anchor="middle" class="t mini-t">Worker N-1</text>
-  <text x="566" y="287" text-anchor="middle" class="t mini-s">1 CPU scene</text>
+  <rect x="546" y="88" width="58" height="24" rx="5" fill="#ffffff" stroke="#67e8f9" stroke-width="1.2"/>
+  <text x="575" y="104" text-anchor="middle" class="t mini" fill="#0e7490">Proc 0</text>
+  <rect x="546" y="122" width="58" height="24" rx="5" fill="#ffffff" stroke="#67e8f9" stroke-width="1.2"/>
+  <text x="575" y="138" text-anchor="middle" class="t mini" fill="#0e7490">Proc 1</text>
+  <rect x="546" y="156" width="58" height="24" rx="5" fill="#ffffff" stroke="#67e8f9" stroke-width="1.2"/>
+  <text x="575" y="172" text-anchor="middle" class="t mini" fill="#0e7490">Proc 2</text>
+  <rect x="546" y="190" width="58" height="24" rx="5" fill="#ffffff" stroke="#67e8f9" stroke-width="1.2"/>
+  <text x="575" y="206" text-anchor="middle" class="t mini" fill="#0e7490">Proc 3</text>
 
-  <rect x="346" y="316" width="268" height="22" rx="11" fill="#ecfeff"/>
-  <text x="480" y="331" text-anchor="middle" class="t pill" fill="#0e7490">LIBERO · CALVIN · RoboCasa</text>
+  <text x="480" y="253" text-anchor="middle" class="t foot">e.g. LIBERO, CALVIN, RoboCasa</text>
 
-  <!-- Col 3: Native Batched GPU Simulators -->
-  <rect x="644" y="118" width="296" height="232" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <rect x="644" y="118" width="296" height="6" rx="3" fill="#059669"/>
-  <text x="660" y="146" class="t title">3. Native Batched GPU Simulators</text>
-  <text x="660" y="164" class="t sub">num_envs=[32, 32]  →  2 instances, 64 envs</text>
+  <!-- Panel 3: Native Batched GPU -->
+  <rect x="646" y="16" width="296" height="254" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="646" y="16" width="296" height="6" rx="3" fill="#059669"/>
+  <text x="662" y="44" class="t title">Batched GPU</text>
+  <text x="662" y="62" class="t sub">num_envs = [32, 32] (64 envs total)</text>
 
-  <rect x="658" y="176" width="268" height="130" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <!-- Shared GPU Context container -->
-  <rect x="780" y="185" width="136" height="112" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.2" stroke-dasharray="4 3"/>
-  <text x="848" y="289" text-anchor="middle" class="t mini-s" style="font-weight:600;fill:#047857;">Shared GPU Context</text>
+  <rect x="662" y="76" width="264" height="154" rx="9" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="780" y="88" width="136" height="130" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="848" y="209" text-anchor="middle" class="t mini" fill="#047857">Shared GPU Context</text>
 
-  <!-- Stage 0 -->
-  <rect x="668" y="196" width="76" height="28" rx="5" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
-  <text x="706" y="214" text-anchor="middle" class="t chip-l">Handle 0</text>
-  <line x1="749" y1="210" x2="783" y2="210" stroke="#64748b" stroke-width="1.4" marker-start="url(#ecs-arrow-start)" marker-end="url(#ecs-arrow-end)"/>
-  <rect x="788" y="196" width="120" height="28" rx="5" fill="#059669"/>
-  <text x="848" y="214" text-anchor="middle" class="t chip-w">Inst 0 (32 envs)</text>
+  <rect x="674" y="102" width="68" height="32" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.1"/>
+  <text x="708" y="122" text-anchor="middle" class="t lbl">Client 0</text>
+  <line x1="747" y1="118" x2="783" y2="118" stroke="#64748b" stroke-width="1.5" marker-start="url(#arr-l)" marker-end="url(#arr-r)"/>
+  <rect x="788" y="102" width="120" height="32" rx="6" fill="#059669"/>
+  <text x="848" y="122" text-anchor="middle" class="t lbl-w">Inst 0 (32 envs)</text>
 
-  <!-- Stage 1 -->
-  <rect x="668" y="240" width="76" height="28" rx="5" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
-  <text x="706" y="258" text-anchor="middle" class="t chip-l">Handle 1</text>
-  <line x1="749" y1="254" x2="783" y2="254" stroke="#64748b" stroke-width="1.4" marker-start="url(#ecs-arrow-start)" marker-end="url(#ecs-arrow-end)"/>
-  <rect x="788" y="240" width="120" height="28" rx="5" fill="#059669"/>
-  <text x="848" y="258" text-anchor="middle" class="t chip-w">Inst 1 (32 envs)</text>
+  <rect x="674" y="152" width="68" height="32" rx="6" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.1"/>
+  <text x="708" y="172" text-anchor="middle" class="t lbl">Client 1</text>
+  <line x1="747" y1="168" x2="783" y2="168" stroke="#64748b" stroke-width="1.5" marker-start="url(#arr-l)" marker-end="url(#arr-r)"/>
+  <rect x="788" y="152" width="120" height="32" rx="6" fill="#059669"/>
+  <text x="848" y="172" text-anchor="middle" class="t lbl-w">Inst 1 (32 envs)</text>
 
-  <rect x="658" y="316" width="268" height="22" rx="11" fill="#ecfdf5"/>
-  <text x="792" y="331" text-anchor="middle" class="t pill" fill="#047857">ManiSkill · IsaacLab · Multi-Stage GPU</text>
-
-  <!-- Bottom Multi-Node Strip -->
-  <rect x="20" y="362" width="920" height="28" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="480" y="380" text-anchor="middle" class="t sub">Multi-Node Cluster (--cluster):  Head advertises global instance map once  →  each client[i] exchanges tensors directly with its owning shard</text>
+  <text x="794" y="253" text-anchor="middle" class="t foot">e.g. ManiSkill, IsaacLab</text>
 </svg>

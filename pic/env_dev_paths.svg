@@ -1,79 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 288" width="960" height="288" role="img" aria-label="Four developer paths to add an Env to RLinf: Single-Instance Env, Multi-Process BatchVectorEnv, Native Batched VectorEnv, and External OpenEnvAdapter, unified by EnvRegistry and EnvServer">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 282" width="960" height="282" role="img" aria-label="Left-to-right guide for adding an Env to RLinf: match your environment type to Env, BatchVectorEnv, VectorEnv, or OpenEnvAdapter, then register and run">
   <defs>
-    <marker id="edp-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
-      <path d="M 0 1 L 8 5 L 0 9 z" fill="#64748b"/>
+    <marker id="dp-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1.2 L 8 5 L 0 8.8 z" fill="#64748b"/>
     </marker>
     <style>
       .t { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-      .hdr { font-size: 12.5px; font-weight: 700; fill: #ffffff; }
-      .item { font-size: 11.2px; fill: #1e293b; }
-      .pill { font-size: 10.2px; font-weight: 600; }
-      .bar-t { font-size: 12px; font-weight: 700; fill: #0f172a; }
-      .bar-s { font-size: 11px; fill: #475569; }
+      .col { font-size: 11px; font-weight: 700; fill: #64748b; letter-spacing: 0.04em; }
+      .title { font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .sub { font-size: 11px; fill: #475569; }
+      .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; }
+      .btn { font-size: 12px; font-weight: 700; fill: #ffffff; }
     </style>
   </defs>
 
-  <rect x="2" y="2" width="956" height="284" rx="14" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="2" y="2" width="956" height="278" rx="14" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
 
-  <!-- Card 1: Single-Instance Env -->
-  <rect x="20" y="16" width="216" height="134" rx="11" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
-  <rect x="20" y="16" width="216" height="32" rx="11" fill="#2563eb"/>
-  <rect x="20" y="36" width="216" height="12" fill="#2563eb"/>
-  <text x="128" y="37" text-anchor="middle" class="t hdr">1. Single-Instance Env</text>
-  <text x="32" y="68" class="t item">• Subclass Env (reset / step)</text>
-  <text x="32" y="87" class="t item">• 1 object runs 1 episode</text>
-  <text x="32" y="106" class="t item">• Optional evaluate / on_release</text>
-  <rect x="32" y="118" width="192" height="22" rx="11" fill="#eff6ff"/>
-  <text x="128" y="133" text-anchor="middle" class="t pill" fill="#1d4ed8">Agent · Coding · Games</text>
+  <!-- Column Headers -->
+  <text x="150" y="28" text-anchor="middle" class="t col">1. YOUR ENVIRONMENT</text>
+  <text x="480" y="28" text-anchor="middle" class="t col">2. INTERFACE TO IMPLEMENT</text>
+  <text x="808" y="28" text-anchor="middle" class="t col">3. REGISTER &amp; RUN</text>
 
-  <!-- Card 2: Multi-Process CPU Env -->
-  <rect x="254" y="16" width="216" height="134" rx="11" fill="#ffffff" stroke="#a5f3fc" stroke-width="1.5"/>
-  <rect x="254" y="16" width="216" height="32" rx="11" fill="#0891b2"/>
-  <rect x="254" y="36" width="216" height="12" fill="#0891b2"/>
-  <text x="362" y="37" text-anchor="middle" class="t hdr">2. Parallel CPU Env</text>
-  <text x="266" y="68" class="t item">• Wrap with BatchVectorEnv</text>
-  <text x="266" y="87" class="t item">• N workers over local SHM IPC</text>
-  <text x="266" y="106" class="t item">• vec[i] · on(ids) · per_env</text>
-  <rect x="266" y="118" width="192" height="22" rx="11" fill="#ecfeff"/>
-  <text x="362" y="133" text-anchor="middle" class="t pill" fill="#0e7490">MuJoCo · LIBERO · CALVIN</text>
+  <!-- Row 1: Single Episode -->
+  <rect x="24" y="42" width="252" height="48" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="24" y="42" width="6" height="48" rx="3" fill="#2563eb"/>
+  <text x="42" y="63" class="t title">Single-Episode Task</text>
+  <text x="42" y="80" class="t sub">Agent, coding, or benchmark</text>
 
-  <!-- Card 3: Native Batched Env -->
-  <rect x="488" y="16" width="216" height="134" rx="11" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.5"/>
-  <rect x="488" y="16" width="216" height="32" rx="11" fill="#059669"/>
-  <rect x="488" y="36" width="216" height="12" fill="#059669"/>
-  <text x="596" y="37" text-anchor="middle" class="t hdr">3. Native Batched Env</text>
-  <text x="500" y="68" class="t item">• Subclass VectorEnv / gym.Env</text>
-  <text x="500" y="87" class="t item">• Steps num_envs in one batch</text>
-  <text x="500" y="106" class="t item">• prepare_actions / get_state</text>
-  <rect x="500" y="118" width="192" height="22" rx="11" fill="#ecfdf5"/>
-  <text x="596" y="133" text-anchor="middle" class="t pill" fill="#047857">ManiSkill · IsaacLab · GPU</text>
+  <line x1="276" y1="66" x2="344" y2="66" stroke="#64748b" stroke-width="1.6" marker-end="url(#dp-arr)"/>
 
-  <!-- Card 4: External OpenEnv -->
-  <rect x="722" y="16" width="218" height="134" rx="11" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.5"/>
-  <rect x="722" y="16" width="218" height="32" rx="11" fill="#7c3aed"/>
-  <rect x="722" y="36" width="218" height="12" fill="#7c3aed"/>
-  <text x="831" y="37" text-anchor="middle" class="t hdr">4. External OpenEnv</text>
-  <text x="734" y="68" class="t item">• OpenEnvAdapter + openenv.yaml</text>
-  <text x="734" y="87" class="t item">• Reuse existing HTTP / MCP</text>
-  <text x="734" y="106" class="t item">• No simulator rewrite needed</text>
-  <rect x="734" y="118" width="194" height="22" rx="11" fill="#f5f3ff"/>
-  <text x="831" y="133" text-anchor="middle" class="t pill" fill="#6d28d9">OpenEnv · Remote Services</text>
+  <rect x="348" y="42" width="264" height="48" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+  <text x="364" y="63" class="code" fill="#1d4ed8">Env</text>
+  <text x="364" y="80" class="t sub">Implement reset() and step()</text>
 
-  <!-- Connectors down to Registry -->
-  <line x1="128" y1="150" x2="128" y2="173" stroke="#64748b" stroke-width="1.5" marker-end="url(#edp-arrow)"/>
-  <line x1="362" y1="150" x2="362" y2="173" stroke="#64748b" stroke-width="1.5" marker-end="url(#edp-arrow)"/>
-  <line x1="596" y1="150" x2="596" y2="173" stroke="#64748b" stroke-width="1.5" marker-end="url(#edp-arrow)"/>
-  <line x1="831" y1="150" x2="831" y2="173" stroke="#64748b" stroke-width="1.5" marker-end="url(#edp-arrow)"/>
+  <!-- Row 2: Multi-Process CPU -->
+  <rect x="24" y="102" width="252" height="48" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="24" y="102" width="6" height="48" rx="3" fill="#0891b2"/>
+  <text x="42" y="123" class="t title">Single-Scene CPU Simulator</text>
+  <text x="42" y="140" class="t sub">MuJoCo, LIBERO, CALVIN</text>
 
-  <!-- Middle Bar: Unified Registration -->
-  <rect x="20" y="177" width="920" height="44" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="480" y="196" text-anchor="middle" class="t bar-t">EnvRegistry  —  Direct: EnvServer(MyEnv)  ·  Out-of-Tree: @register_env / manifest.yaml  ·  Built-in: BuiltinEnvCatalog</text>
-  <text x="480" y="213" text-anchor="middle" class="t bar-s">Set manages_subprocesses=True when your Env wraps BatchVectorEnv so process settings forward directly without nesting</text>
+  <line x1="276" y1="126" x2="344" y2="126" stroke="#64748b" stroke-width="1.6" marker-end="url(#dp-arr)"/>
 
-  <!-- Connector down to Runtime -->
-  <line x1="480" y1="221" x2="480" y2="238" stroke="#64748b" stroke-width="1.5" marker-end="url(#edp-arrow)"/>
+  <rect x="348" y="102" width="264" height="48" rx="9" fill="#ecfeff" stroke="#67e8f9" stroke-width="1.3"/>
+  <text x="364" y="123" class="code" fill="#0e7490">BatchVectorEnv</text>
+  <text x="364" y="140" class="t sub">Run N CPU copies in subprocesses</text>
 
-  <!-- Bottom Bar: Unified Runtime -->
-  <rect x="20" y="242" width="920" height="30" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
-  <text x="480" y="261" text-anchor="middle" class="t bar-s" style="font-weight:600;fill:#1e293b;">EnvServer &amp; EnvClient   →   Standalone Python  ·  rlinf env serve  ·  rlinf train  (Automatic SHM · CUDA IPC · CCL)</text>
+  <!-- Row 3: Native Batched GPU -->
+  <rect x="24" y="162" width="252" height="48" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="24" y="162" width="6" height="48" rx="3" fill="#059669"/>
+  <text x="42" y="183" class="t title">Native Batched Simulator</text>
+  <text x="42" y="200" class="t sub">ManiSkill, IsaacLab (GPU)</text>
+
+  <line x1="276" y1="186" x2="344" y2="186" stroke="#64748b" stroke-width="1.6" marker-end="url(#dp-arr)"/>
+
+  <rect x="348" y="162" width="264" height="48" rx="9" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
+  <text x="364" y="183" class="code" fill="#047857">VectorEnv</text>
+  <text x="364" y="200" class="t sub">Step a batch of num_envs at once</text>
+
+  <!-- Row 4: External OpenEnv -->
+  <rect x="24" y="222" width="252" height="48" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="24" y="222" width="6" height="48" rx="3" fill="#7c3aed"/>
+  <text x="42" y="243" class="t title">External HTTP Service</text>
+  <text x="42" y="260" class="t sub">Existing OpenEnv or MCP server</text>
+
+  <line x1="276" y1="246" x2="344" y2="246" stroke="#64748b" stroke-width="1.6" marker-end="url(#dp-arr)"/>
+
+  <rect x="348" y="222" width="264" height="48" rx="9" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.3"/>
+  <text x="364" y="243" class="code" fill="#6d28d9">OpenEnvAdapter</text>
+  <text x="364" y="260" class="t sub">Connect to a remote URL directly</text>
+
+  <!-- Converging Bezier curves from Col 2 to Col 3 -->
+  <path d="M 612 66 C 646 66, 644 78, 676 78" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#dp-arr)"/>
+  <path d="M 612 126 C 646 126, 644 86, 676 86" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#dp-arr)"/>
+  <path d="M 612 186 C 646 186, 644 94, 676 94" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#dp-arr)"/>
+  <path d="M 612 246 C 648 246, 648 164, 676 164" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#dp-arr)"/>
+
+  <!-- Column 3: Unified Pipeline -->
+  <rect x="680" y="54" width="256" height="56" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="808" y="77" text-anchor="middle" class="t title">EnvRegistry</text>
+  <text x="808" y="96" text-anchor="middle" class="t sub">@register_env or manifest.yaml</text>
+
+  <line x1="808" y1="110" x2="808" y2="134" stroke="#64748b" stroke-width="1.6" marker-end="url(#dp-arr)"/>
+
+  <rect x="680" y="138" width="256" height="54" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="808" y="161" text-anchor="middle" class="t title">EnvServer &amp; EnvClient</text>
+  <text x="808" y="179" text-anchor="middle" class="t sub">Unified HTTP &amp; tensor transport</text>
+
+  <line x1="808" y1="192" x2="808" y2="216" stroke="#64748b" stroke-width="1.6" marker-end="url(#dp-arr)"/>
+
+  <rect x="680" y="220" width="256" height="44" rx="10" fill="#0f172a"/>
+  <text x="808" y="246" text-anchor="middle" class="t btn">rlinf train  /  rlinf env serve</text>
 </svg>
