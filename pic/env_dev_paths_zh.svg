@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 282" width="960" height="282" role="img" aria-label="向 RLinf 接入 Env 的开发路径：根据环境类型选择 Env、BatchVectorEnv、VectorEnv 或 OpenEnvAdapter，再统一注册并运行">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 282" width="960" height="282" role="img" aria-label="从左到右展示新增 Env 的四条开发路径：按环境类型对应 Env、VectorEnv 配合 BatchVectorEnv、VectorEnv 或 OpenEnvAdapter，再统一注册并运行">
   <defs>
-    <marker id="dp-zh-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+    <marker id="dp-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
       <path d="M 0 1.2 L 8 5 L 0 8.8 z" fill="#64748b"/>
     </marker>
     <style>
-      .t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .t { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
       .col { font-size: 11px; font-weight: 700; fill: #64748b; }
       .title { font-size: 13px; font-weight: 700; fill: #0f172a; }
       .sub { font-size: 11px; fill: #475569; }
-      .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; }
+      .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.8px; font-weight: 700; }
       .btn { font-size: 12px; font-weight: 700; fill: #ffffff; }
     </style>
   </defs>
@@ -16,21 +16,21 @@
   <rect x="2" y="2" width="956" height="278" rx="14" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
 
   <!-- Column Headers -->
-  <text x="150" y="28" text-anchor="middle" class="t col">1. 你的环境类型</text>
-  <text x="480" y="28" text-anchor="middle" class="t col">2. 实现或包装接口</text>
+  <text x="150" y="28" text-anchor="middle" class="t col">1. 环境类型</text>
+  <text x="480" y="28" text-anchor="middle" class="t col">2. 对应接口</text>
   <text x="808" y="28" text-anchor="middle" class="t col">3. 注册并运行</text>
 
   <!-- Row 1: Single Episode -->
   <rect x="24" y="42" width="252" height="48" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
   <rect x="24" y="42" width="6" height="48" rx="3" fill="#2563eb"/>
   <text x="42" y="63" class="t title">单实例任务</text>
-  <text x="42" y="80" class="t sub">Agent、代码或交互评测</text>
+  <text x="42" y="80" class="t sub">Agent、命令或代码任务</text>
 
-  <line x1="276" y1="66" x2="344" y2="66" stroke="#64748b" stroke-width="1.6" marker-end="url(#dp-zh-arr)"/>
+  <line x1="276" y1="66" x2="344" y2="66" stroke="#64748b" stroke-width="1.6" marker-end="url(#dp-arr)"/>
 
   <rect x="348" y="42" width="264" height="48" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
   <text x="364" y="63" class="code" fill="#1d4ed8">Env</text>
-  <text x="364" y="80" class="t sub">实现 reset() 与 step()</text>
+  <text x="364" y="80" class="t sub">实现 reset()、step()，可选注入 sandbox</text>
 
   <!-- Row 2: Multi-Process CPU -->
   <rect x="24" y="102" width="252" height="48" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
@@ -38,11 +38,11 @@
   <text x="42" y="123" class="t title">单场景 CPU 模拟器</text>
   <text x="42" y="140" class="t sub">MuJoCo、LIBERO、CALVIN</text>
 
-  <line x1="276" y1="126" x2="344" y2="126" stroke="#64748b" stroke-width="1.6" marker-end="url(#dp-zh-arr)"/>
+  <line x1="276" y1="126" x2="344" y2="126" stroke="#64748b" stroke-width="1.6" marker-end="url(#dp-arr)"/>
 
   <rect x="348" y="102" width="264" height="48" rx="9" fill="#ecfeff" stroke="#67e8f9" stroke-width="1.3"/>
-  <text x="364" y="123" class="code" fill="#0e7490">BatchVectorEnv</text>
-  <text x="364" y="140" class="t sub">用 N 个子进程并行封装</text>
+  <text x="364" y="123" class="code" fill="#0e7490">VectorEnv + BatchVectorEnv</text>
+  <text x="364" y="140" class="t sub">通过公共工具多进程并行 N 个副本</text>
 
   <!-- Row 3: Native Batched GPU -->
   <rect x="24" y="162" width="252" height="48" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
@@ -50,11 +50,11 @@
   <text x="42" y="183" class="t title">原生批量模拟器</text>
   <text x="42" y="200" class="t sub">ManiSkill、IsaacLab（GPU）</text>
 
-  <line x1="276" y1="186" x2="344" y2="186" stroke="#64748b" stroke-width="1.6" marker-end="url(#dp-zh-arr)"/>
+  <line x1="276" y1="186" x2="344" y2="186" stroke="#64748b" stroke-width="1.6" marker-end="url(#dp-arr)"/>
 
   <rect x="348" y="162" width="264" height="48" rx="9" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.3"/>
   <text x="364" y="183" class="code" fill="#047857">VectorEnv</text>
-  <text x="364" y="200" class="t sub">单次同步步进 num_envs 路场景</text>
+  <text x="364" y="200" class="t sub">单次批量步进 num_envs 个场景</text>
 
   <!-- Row 4: External OpenEnv -->
   <rect x="24" y="222" width="252" height="48" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
@@ -62,30 +62,30 @@
   <text x="42" y="243" class="t title">外部 HTTP 服务</text>
   <text x="42" y="260" class="t sub">已有的 OpenEnv 或 MCP 服务</text>
 
-  <line x1="276" y1="246" x2="344" y2="246" stroke="#64748b" stroke-width="1.6" marker-end="url(#dp-zh-arr)"/>
+  <line x1="276" y1="246" x2="344" y2="246" stroke="#64748b" stroke-width="1.6" marker-end="url(#dp-arr)"/>
 
   <rect x="348" y="222" width="264" height="48" rx="9" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.3"/>
   <text x="364" y="243" class="code" fill="#6d28d9">OpenEnvAdapter</text>
-  <text x="364" y="260" class="t sub">按 URL 直接接入远程服务</text>
+  <text x="364" y="260" class="t sub">直接连接远程 HTTP 接口</text>
 
-  <!-- Converging Bezier curves -->
-  <path d="M 612 66 C 646 66, 644 78, 676 78" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#dp-zh-arr)"/>
-  <path d="M 612 126 C 646 126, 644 86, 676 86" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#dp-zh-arr)"/>
-  <path d="M 612 186 C 646 186, 644 94, 676 94" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#dp-zh-arr)"/>
-  <path d="M 612 246 C 648 246, 648 164, 676 164" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#dp-zh-arr)"/>
+  <!-- Converging Bezier curves from Col 2 to Col 3 -->
+  <path d="M 612 66 C 646 66, 644 78, 676 78" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#dp-arr)"/>
+  <path d="M 612 126 C 646 126, 644 86, 676 86" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#dp-arr)"/>
+  <path d="M 612 186 C 646 186, 644 94, 676 94" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#dp-arr)"/>
+  <path d="M 612 246 C 648 246, 648 164, 676 164" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#dp-arr)"/>
 
   <!-- Column 3: Unified Pipeline -->
   <rect x="680" y="54" width="256" height="56" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
-  <text x="808" y="77" text-anchor="middle" class="t title">EnvRegistry 注册</text>
+  <text x="808" y="77" text-anchor="middle" class="t title">EnvRegistry</text>
   <text x="808" y="96" text-anchor="middle" class="t sub">@register_env 或 manifest.yaml</text>
 
-  <line x1="808" y1="110" x2="808" y2="134" stroke="#64748b" stroke-width="1.6" marker-end="url(#dp-zh-arr)"/>
+  <line x1="808" y1="110" x2="808" y2="134" stroke="#64748b" stroke-width="1.6" marker-end="url(#dp-arr)"/>
 
   <rect x="680" y="138" width="256" height="54" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
   <text x="808" y="161" text-anchor="middle" class="t title">EnvServer 与 EnvClient</text>
-  <text x="808" y="179" text-anchor="middle" class="t sub">统一 HTTP 与张量直连传输</text>
+  <text x="808" y="179" text-anchor="middle" class="t sub">可选沙箱与统一传输</text>
 
-  <line x1="808" y1="192" x2="808" y2="216" stroke="#64748b" stroke-width="1.6" marker-end="url(#dp-zh-arr)"/>
+  <line x1="808" y1="192" x2="808" y2="216" stroke="#64748b" stroke-width="1.6" marker-end="url(#dp-arr)"/>
 
   <rect x="680" y="220" width="256" height="44" rx="10" fill="#0f172a"/>
   <text x="808" y="246" text-anchor="middle" class="t btn">rlinf train  /  rlinf env serve</text>

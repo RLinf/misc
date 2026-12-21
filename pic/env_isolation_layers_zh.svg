@@ -1,91 +1,96 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 326" width="960" height="326" role="img" aria-label="RLinf 两级环境隔离结构：外层用独立 Python 虚拟环境隔离依赖，内层按任务类型在同进程直跑、子进程托管与会话沙箱中三选一">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 362" width="960" height="362" role="img" aria-label="RLinf 环境隔离模型：外层可选独立 Python 虚拟环境隔离 EnvServer 依赖，内层通过统一 Sandbox 支持进程内运行、整环境托管进 ProcessSandbox 或向环境注入工作区与容器沙箱">
   <defs>
-    <marker id="m-zh-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+    <marker id="m-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
       <path d="M 0 1.2 L 8 5 L 0 8.8 z" fill="#64748b"/>
     </marker>
+    <marker id="m-arr-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1.2 L 8 5 L 0 8.8 z" fill="#7c3aed"/>
+    </marker>
     <style>
-      .t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+      .t { font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
       .top-w { font-size: 12px; font-weight: 700; fill: #ffffff; }
       .edge { font-size: 10.5px; font-weight: 600; fill: #475569; }
       .lvl { font-size: 12px; font-weight: 700; fill: #1d4ed8; }
       .tag { font-size: 10.5px; font-weight: 600; fill: #64748b; }
       .ct { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
       .cs { font-size: 10.5px; fill: #475569; }
-      .mt { font-size: 10.8px; font-weight: 700; fill: #0e7490; }
-      .ms { font-size: 9.8px; fill: #475569; }
-      .sb { font-size: 10.5px; font-weight: 600; fill: #6d28d9; }
-      .foot-c { font-size: 10px; font-weight: 600; }
+      .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.8px; font-weight: 700; }
+      .pill { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 9.8px; font-weight: 700; fill: #6d28d9; }
+      .foot-c { font-size: 10.2px; font-weight: 600; }
     </style>
   </defs>
 
-  <rect x="2" y="2" width="956" height="322" rx="14" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="2" y="2" width="956" height="358" rx="14" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
 
   <!-- Top: Training Process -->
-  <rect x="350" y="16" width="260" height="32" rx="8" fill="#0f172a"/>
-  <text x="480" y="36" text-anchor="middle" class="t top-w">训练进程（训练虚拟环境）</text>
+  <rect x="335" y="16" width="290" height="32" rx="8" fill="#0f172a"/>
+  <text x="480" y="36" text-anchor="middle" class="t top-w">训练进程（训练 Venv）</text>
 
-  <!-- Arrow down -->
-  <line x1="480" y1="48" x2="480" y2="74" stroke="#64748b" stroke-width="1.8" marker-end="url(#m-zh-arr)"/>
-  <text x="492" y="65" class="t edge">HTTP / 张量直连</text>
+  <!-- Arrow down to EnvServer Venv -->
+  <line x1="480" y1="48" x2="480" y2="74" stroke="#64748b" stroke-width="1.8" marker-end="url(#m-arr)"/>
+  <text x="492" y="65" class="t edge">HTTP / 张量直传</text>
 
-  <!-- Level 1 Outer Box: Dependency Isolation -->
-  <rect x="20" y="78" width="920" height="232" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
-  <text x="36" y="100" class="t lvl">1. 依赖隔离：目标 Python 虚拟环境</text>
-  <text x="924" y="100" text-anchor="end" class="t tag">EnvServer 服务进程</text>
+  <!-- Outer Box: Optional Target Python Venv -->
+  <rect x="20" y="78" width="920" height="268" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="36" y="100" class="t lvl">可选依赖隔离：目标 Python 虚拟环境</text>
+  <text x="924" y="100" text-anchor="end" class="t tag">EnvServer 进程</text>
 
   <!-- EnvServer Hub -->
   <rect x="415" y="106" width="130" height="30" rx="8" fill="#2563eb"/>
   <text x="480" y="125" text-anchor="middle" class="t top-w">EnvServer</text>
 
-  <!-- 3-Way Branch Bus (Level 2: Execution Mode) -->
-  <line x1="480" y1="136" x2="480" y2="154" stroke="#64748b" stroke-width="1.6"/>
-  <line x1="162" y1="154" x2="798" y2="154" stroke="#64748b" stroke-width="1.6"/>
-  <line x1="162" y1="154" x2="162" y2="170" stroke="#64748b" stroke-width="1.6" marker-end="url(#m-zh-arr)"/>
-  <line x1="480" y1="154" x2="480" y2="170" stroke="#64748b" stroke-width="1.6" marker-end="url(#m-zh-arr)"/>
-  <line x1="798" y1="154" x2="798" y2="170" stroke="#64748b" stroke-width="1.6" marker-end="url(#m-zh-arr)"/>
-  <text x="36" y="150" class="t tag">2. 实例执行方式（按环境三选一）：</text>
+  <!-- 3-Way Branch Bus -->
+  <line x1="480" y1="136" x2="480" y2="162" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="177" y1="162" x2="783" y2="162" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="177" y1="162" x2="177" y2="180" stroke="#64748b" stroke-width="1.6" marker-end="url(#m-arr)"/>
+  <line x1="480" y1="162" x2="480" y2="180" stroke="#64748b" stroke-width="1.6" marker-end="url(#m-arr)"/>
+  <line x1="783" y1="162" x2="783" y2="180" stroke="#64748b" stroke-width="1.6" marker-end="url(#m-arr)"/>
+  <text x="36" y="150" class="t tag">运行时沙箱（统一适用于 Env 与 VectorEnv）：</text>
 
-  <!-- Branch 1: In-Process -->
-  <rect x="36" y="174" width="252" height="122" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
-  <rect x="36" y="174" width="252" height="5" rx="2.5" fill="#64748b"/>
-  <text x="162" y="200" text-anchor="middle" class="t ct">同进程直跑（默认）</text>
+  <!-- Card 1: No Sandbox (In-Process) -->
+  <rect x="36" y="184" width="282" height="148" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <rect x="36" y="184" width="282" height="5" rx="2.5" fill="#64748b"/>
+  <text x="177" y="210" text-anchor="middle" class="t ct">无沙箱（进程内默认）</text>
 
-  <rect x="64" y="212" width="196" height="34" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
-  <text x="162" y="233" text-anchor="middle" class="t cs" style="font-weight:600;fill:#1e293b;">环境直接运行在 EnvServer 内</text>
+  <rect x="60" y="224" width="234" height="44" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="177" y="242" text-anchor="middle" class="code" fill="#0f172a">Env / VectorEnv</text>
+  <text x="177" y="259" text-anchor="middle" class="t cs">直接运行于 EnvServer 进程内</text>
 
-  <text x="162" y="266" text-anchor="middle" class="t cs">可信 Python 任务</text>
-  <text x="162" y="283" text-anchor="middle" class="t cs">无需卸载显存的 GPU 模拟器</text>
+  <text x="177" y="290" text-anchor="middle" class="t cs">可信 Python 任务与 GPU 模拟器</text>
+  <text x="177" y="308" text-anchor="middle" class="t cs">内部使用 BatchVectorEnv 的 CPU 模拟器</text>
 
-  <!-- Branch 2: Subprocess -->
-  <rect x="304" y="174" width="352" height="122" rx="10" fill="#ffffff" stroke="#67e8f9" stroke-width="1.5"/>
-  <rect x="304" y="174" width="352" height="5" rx="2.5" fill="#0891b2"/>
-  <text x="480" y="200" text-anchor="middle" class="t ct">子进程托管（模拟器）</text>
+  <!-- Card 2: Hosted in Sandbox (Mode A) -->
+  <rect x="339" y="184" width="282" height="148" rx="10" fill="#ffffff" stroke="#67e8f9" stroke-width="1.5"/>
+  <rect x="339" y="184" width="282" height="5" rx="2.5" fill="#0891b2"/>
+  <text x="480" y="210" text-anchor="middle" class="t ct">整环境托管进沙箱</text>
 
-  <rect x="318" y="212" width="156" height="54" rx="7" fill="#ecfeff" stroke="#a5f3fc" stroke-width="1.1"/>
-  <text x="396" y="231" text-anchor="middle" class="t mt">每实例 1 个子进程</text>
-  <text x="396" y="246" text-anchor="middle" class="t ms">独占主线程（MuJoCo/EGL）</text>
-  <text x="396" y="259" text-anchor="middle" class="t ms">重启子进程卸载显存</text>
+  <rect x="358" y="222" width="244" height="76" rx="9" fill="#ecfeff" stroke="#0891b2" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="480" y="240" text-anchor="middle" class="code" fill="#0e7490">ProcessSandbox (type: process)</text>
+  <rect x="386" y="250" width="188" height="36" rx="7" fill="#ffffff" stroke="#0891b2" stroke-width="1.2"/>
+  <text x="480" y="272" text-anchor="middle" class="t ct" style="font-size:11px;">任意 Env 或 VectorEnv</text>
 
-  <rect x="486" y="212" width="156" height="54" rx="7" fill="#ecfeff" stroke="#a5f3fc" stroke-width="1.1"/>
-  <text x="564" y="231" text-anchor="middle" class="t mt">BatchVectorEnv</text>
-  <text x="564" y="246" text-anchor="middle" class="t ms">N 路并行 CPU 子进程</text>
-  <text x="564" y="259" text-anchor="middle" class="t ms">外层不再重复套子进程</text>
+  <text x="480" y="319" text-anchor="middle" class="t foot-c" fill="#0e7490">子进程隔离、线程绑核与显存卸载</text>
 
-  <text x="480" y="284" text-anchor="middle" class="t foot-c" fill="#0e7490">统一支持线程上限、CPU 绑核、超时强杀（最多 1 层子进程）</text>
+  <!-- Card 3: Injected Sandbox (Mode B) -->
+  <rect x="642" y="184" width="282" height="148" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <rect x="642" y="184" width="282" height="5" rx="2.5" fill="#7c3aed"/>
+  <text x="783" y="210" text-anchor="middle" class="t ct">向环境注入沙箱</text>
 
-  <!-- Branch 3: Sandbox -->
-  <rect x="672" y="174" width="252" height="122" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
-  <rect x="672" y="174" width="252" height="5" rx="2.5" fill="#7c3aed"/>
-  <text x="798" y="200" text-anchor="middle" class="t ct">会话沙箱（Agent 任务）</text>
+  <rect x="664" y="222" width="238" height="26" rx="7" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="783" y="239" text-anchor="middle" class="t" style="font-size:10.8px;font-weight:700;fill:#4c1d95;">Env(sandbox=...)（可信逻辑与评测）</text>
 
-  <rect x="688" y="212" width="106" height="24" rx="6" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1"/>
-  <text x="741" y="228" text-anchor="middle" class="t sb">local</text>
-  <rect x="802" y="212" width="106" height="24" rx="6" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1"/>
-  <text x="855" y="228" text-anchor="middle" class="t sb">nono</text>
-  <rect x="688" y="242" width="106" height="24" rx="6" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1"/>
-  <text x="741" y="258" text-anchor="middle" class="t sb">bwrap</text>
-  <rect x="802" y="242" width="106" height="24" rx="6" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1"/>
-  <text x="855" y="258" text-anchor="middle" class="t sb">container</text>
+  <line x1="783" y1="248" x2="783" y2="263" stroke="#7c3aed" stroke-width="1.4" marker-end="url(#m-arr-v)"/>
+  <text x="792" y="259" class="t cs" style="font-size:9.8px;fill:#6d28d9;">命令与文件</text>
 
-  <text x="798" y="284" text-anchor="middle" class="t foot-c" fill="#6d28d9">隔离工作目录、OS 权限或容器镜像</text>
+  <rect x="664" y="266" width="238" height="34" rx="8" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <rect x="671" y="273" width="46" height="20" rx="5" fill="#ffffff" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="694" y="286" text-anchor="middle" class="pill">local</text>
+  <rect x="722" y="273" width="44" height="20" rx="5" fill="#ffffff" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="744" y="286" text-anchor="middle" class="pill">nono</text>
+  <rect x="771" y="273" width="48" height="20" rx="5" fill="#ffffff" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="795" y="286" text-anchor="middle" class="pill">bwrap</text>
+  <rect x="824" y="273" width="71" height="20" rx="5" fill="#ffffff" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="859.5" y="286" text-anchor="middle" class="pill">container</text>
+
+  <text x="783" y="319" text-anchor="middle" class="t foot-c" fill="#6d28d9">隔离执行不可信代码与工作区</text>
 </svg>
