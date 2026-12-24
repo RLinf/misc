@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 560" width="1240" height="560" role="img" aria-label="Before and After: Engine-Algorithm Decoupling and Capability-Driven Composition">
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#1e40af"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#15803d"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#5b21b6"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#b45309"/>
+    </marker>
+    <marker id="arr-amber-l" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 10 1.2 L 1.5 5 L 10 8.8 z" fill="#b45309"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", "Droid Sans Fallback", sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+      .fig-badge { font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .fig-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .fig-sub { font-size: 12px; fill: #475569; }
+      .band-hdr { font-size: 13.5px; font-weight: 700; fill: #ffffff; }
+      .band-sub { font-size: 11.5px; font-weight: 500; fill: #e2e8f0; }
+      .card-t { font-size: 12.8px; font-weight: 700; fill: #0f172a; }
+      .card-b { font-size: 11.2px; fill: #334155; }
+      .card-m { font-size: 10.5px; fill: #475569; }
+      .pill-t { font-size: 10.5px; font-weight: 700; }
+      .leg-hdr { font-size: 11px; font-weight: 700; fill: #475569; letter-spacing: 0.6px; }
+      .leg-t { font-size: 11.2px; font-weight: 500; fill: #334155; }
+    </style>
+  </defs>
+  <!-- Header Banner -->
+  <rect x="16" y="14" width="1208" height="58" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <rect x="28" y="25" width="70" height="36" rx="8" fill="#1e40af"/>
+  <text x="63" y="48" text-anchor="middle" class="t fig-badge">图 2</text>
+  <text x="112" y="40" class="t fig-title">演进前后对比：从“单体框架继承 + 名称白名单”到“能力契约 + 策略组合”</text>
+  <text x="112" y="59" class="t fig-sub">消除 16 层 Actor 子类继承与 5,402 行 config.py 名称硬编码，让外部插件无需修改 RLinf 即可实现任意算法</text>
+  <rect x="16" y="84" width="566" height="408" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+  <path d="M 28 84 H 570 Q 582 84 582 96 V 116 H 16 V 96 Q 16 84 28 84 Z" fill="#b91c1c"/>
+  <text x="32" y="105" class="t band-hdr">现状（框架模式）：强耦合继承与封闭白名单</text>
+  <text x="566" y="105" text-anchor="end" class="t band-sub">main@b3b3af943</text>
+  <rect x="28" y="128" width="542" height="106" rx="9" fill="#ffffff" stroke="#fecaca" stroke-width="1.2"/>
+  <rect x="28" y="136" width="4" height="90" rx="2" fill="#dc2626"/>
+  <text x="42" y="150" class="t card-t">1. 分布式与算法糅合 → 16 层 Worker 继承爆炸</text>
+  <text x="42" y="168" class="t card-b">EmbodiedFSDPActor 派生 16 个子类（SAC / TD3 / IQL / NFT / ART / RLT / Async*）</text>
+  <text x="42" y="184.5" class="t card-b">MultiStepRolloutWorker（~2k 行）与 EnvWorker（~1.9k 行）硬编码算法分支</text>
+  <text x="42" y="201.0" class="t card-b">BasePolicy.ForwardType 膨胀至 15 个算法专用枚举</text>
+  <rect x="28" y="246" width="542" height="106" rx="9" fill="#ffffff" stroke="#fecaca" stroke-width="1.2"/>
+  <rect x="28" y="254" width="4" height="90" rx="2" fill="#dc2626"/>
+  <text x="42" y="268" class="t card-t">2. 名称白名单架空注册表，且 Batch 有损丢弃字段</text>
+  <text x="42" y="286" class="t card-b">huggingface_worker.py 16 模型白名单导致外部模型 eval 静默停在 train 模式</text>
+  <text x="42" y="302.5" class="t card-b">compute_values = (adv_type == &quot;gae&quot;) 阻断自定义 Actor-Critic</text>
+  <text x="42" y="319.0" class="t card-b">prepare_actor_step_batch 在进 policy_loss 前直接丢弃 extra:* 元数据</text>
+  <rect x="28" y="364" width="542" height="106" rx="9" fill="#ffffff" stroke="#fecaca" stroke-width="1.2"/>
+  <rect x="28" y="372" width="4" height="90" rx="2" fill="#dc2626"/>
+  <text x="42" y="386" class="t card-t">3. 单体配置、源码绑定与静默失败</text>
+  <text x="42" y="404" class="t card-b">rlinf/config.py（5,402 行）校验期直接拉起 Ray Cluster 与 HF 网络请求</text>
+  <text x="42" y="420.5" class="t card-b">examples/*.py 持有核心 loss_type 分发逻辑且不在 wheel 中，4 处 YAML 漂移</text>
+  <text x="42" y="437.0" class="t card-b">ext_module.py 捕获并静默吞掉 ImportError / Exception，排障困难</text>
+  <line x1="590" y1="288" x2="646" y2="288" stroke="#0f766e" stroke-width="3" marker-end="url(#arr-teal)"/>
+  <rect x="590" y="252" width="56" height="24" rx="12" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="618" y="268" text-anchor="middle" class="t pill-t" fill="#0f766e">演进</text>
+  <rect x="658" y="84" width="566" height="408" rx="12" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+  <path d="M 670 84 H 1212 Q 1224 84 1224 96 V 116 H 658 V 96 Q 658 84 670 84 Z" fill="#0f766e"/>
+  <text x="674" y="105" class="t band-hdr">目标（库模式）：声明式契约、策略组合与开放数据流</text>
+  <text x="1208" y="105" text-anchor="end" class="t band-sub">零核心源码修改</text>
+  <rect x="670" y="128" width="542" height="92" rx="9" fill="#ffffff" stroke="#99f6e4" stroke-width="1.2"/>
+  <rect x="670" y="136" width="4" height="76" rx="2" fill="#1e40af"/>
+  <text x="684" y="150" class="t card-t">步骤 1 · 插件自动发现 + 纯离线静态校验（0 Ray / 0 网络）</text>
+  <text x="684" y="168" class="t card-b">entry_points(&quot;rlinf.plugins&quot;) + pkg://rlinf.configs 自动装配（导入异常 Fail-Fast）</text>
+  <text x="684" y="184.5" class="t card-b">validate_cfg_static() 委托 ModelSpec / EnvConfigPolicy / PolicyLossSpec / RunnerSpec</text>
+  <line x1="941" y1="220" x2="941" y2="238" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <rect x="670" y="242" width="542" height="126" rx="9" fill="#ffffff" stroke="#5eead4" stroke-width="1.3"/>
+  <rect x="670" y="250" width="4" height="110" rx="2" fill="#0f766e"/>
+  <text x="684" y="263" class="t card-t">步骤 2 · 通用 Engine Worker 与可注册 Algorithm 策略正交组合</text>
+  <rect x="684" y="274" width="212" height="82" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.1"/>
+  <text x="694" y="292" class="t card-t" style="font-size:11.6px;fill:#1e40af">通用 Engine Worker</text>
+  <text x="694" y="310" class="t card-m" style="font-size:10.3px">FSDP2 / Megatron 分片与 Offload</text>
+  <text x="694" y="326" class="t card-m" style="font-size:10.3px">WeightSyncer · 参数组优化器</text>
+  <text x="694" y="342" class="t card-m" style="font-size:10.3px">RolloutBackend (#1932) · EnvServer</text>
+  <line x1="899" y1="315" x2="983" y2="315" stroke="#b45309" stroke-width="2" marker-start="url(#arr-amber-l)" marker-end="url(#arr-amber)"/>
+  <rect x="903" y="286" width="76" height="24" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1.1"/>
+  <text x="941" y="302" text-anchor="middle" class="t pill-t" style="font-size:9.8px" fill="#9a3412">开放 Batch</text>
+  <text x="941" y="331" text-anchor="middle" class="t card-m" style="font-size:9.6px;fill:#9a3412">按 Spec 保留</text>
+  <text x="941" y="344" text-anchor="middle" class="t card-m" style="font-size:9.6px;fill:#9a3412">extra:*</text>
+  <rect x="986" y="274" width="214" height="82" rx="7" fill="#fffbeb" stroke="#fde68a" stroke-width="1.1"/>
+  <text x="996" y="292" class="t card-t" style="font-size:11.6px;fill:#9a3412">Algorithm 策略插件</text>
+  <text x="996" y="310" class="t card-m" style="font-size:10.3px">OnPolicy / OffPolicy / SFT / Distill</text>
+  <text x="996" y="326" class="t card-m" style="font-size:10.3px">AdvantageSpec + PolicyLossSpec</text>
+  <text x="996" y="342" class="t card-m" style="font-size:10.3px">ReplayBuffer + RolloutHook + Preset</text>
+  <line x1="941" y1="368" x2="941" y2="386" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <rect x="670" y="390" width="542" height="90" rx="9" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.2"/>
+  <rect x="670" y="398" width="4" height="74" rx="2" fill="#4338ca"/>
+  <text x="684" y="412" class="t card-t">步骤 3 · BaseRunner + Callback 统一编排（Pull / Push 对称接入）</text>
+  <text x="684" y="430" class="t card-b">可插拔 MetricLogger / Checkpointer / Evaluator / EarlyStopper，无跨 Runner 逻辑漂移</text>
+  <text x="684" y="446.5" class="t card-b">统一驱动 rlinf train CLI、Python Trainer SDK 与 #2170 serve_trainer 外部网关</text>
+  <rect x="16" y="504" width="1208" height="42" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="32" y="529" class="t leg-hdr">图例</text>
+  <rect x="98" y="518" width="13" height="13" rx="3" fill="#b91c1c"/>
+  <text x="118" y="529" class="t leg-t">现状耦合痛点</text>
+  <rect x="348" y="518" width="13" height="13" rx="3" fill="#1e40af"/>
+  <text x="368" y="529" class="t leg-t">插件发现与静态校验 / 通用引擎</text>
+  <rect x="598" y="518" width="13" height="13" rx="3" fill="#b45309"/>
+  <text x="618" y="529" class="t leg-t">开放 Batch 与算法策略</text>
+  <rect x="848" y="518" width="13" height="13" rx="3" fill="#4338ca"/>
+  <text x="868" y="529" class="t leg-t">统一编排与服务</text>
+</svg>

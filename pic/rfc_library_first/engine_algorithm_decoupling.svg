@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 560" width="1240" height="560" role="img" aria-label="Before and After: Engine-Algorithm Decoupling and Capability-Driven Composition">
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#1e40af"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#15803d"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#5b21b6"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#b45309"/>
+    </marker>
+    <marker id="arr-amber-l" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 10 1.2 L 1.5 5 L 10 8.8 z" fill="#b45309"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+      .fig-badge { font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .fig-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .fig-sub { font-size: 12px; fill: #475569; }
+      .band-hdr { font-size: 13.5px; font-weight: 700; fill: #ffffff; }
+      .band-sub { font-size: 11.5px; font-weight: 500; fill: #e2e8f0; }
+      .card-t { font-size: 12.8px; font-weight: 700; fill: #0f172a; }
+      .card-b { font-size: 11.2px; fill: #334155; }
+      .card-m { font-size: 10.5px; fill: #475569; }
+      .pill-t { font-size: 10.5px; font-weight: 700; }
+      .leg-hdr { font-size: 11px; font-weight: 700; fill: #475569; letter-spacing: 0.6px; }
+      .leg-t { font-size: 11.2px; font-weight: 500; fill: #334155; }
+    </style>
+  </defs>
+  <!-- Header Banner -->
+  <rect x="16" y="14" width="1208" height="58" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <rect x="28" y="25" width="70" height="36" rx="8" fill="#1e40af"/>
+  <text x="63" y="48" text-anchor="middle" class="t fig-badge">Fig. 2</text>
+  <text x="112" y="40" class="t fig-title">Before vs. After: From Monolithic Framework Coupling to Capability-Driven Composition</text>
+  <text x="112" y="59" class="t fig-sub">Retiring 16-subclass Actor trees and 5,402-LOC allowlists so external plugins implement full algorithms with zero core edits</text>
+  <rect x="16" y="84" width="566" height="408" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.4"/>
+  <path d="M 28 84 H 570 Q 582 84 582 96 V 116 H 16 V 96 Q 16 84 28 84 Z" fill="#b91c1c"/>
+  <text x="32" y="105" class="t band-hdr">Today (Framework Mode): Subclass Explosion &amp; Closed Allowlists</text>
+  <text x="566" y="105" text-anchor="end" class="t band-sub">main@b3b3af943</text>
+  <rect x="28" y="128" width="542" height="106" rx="9" fill="#ffffff" stroke="#fecaca" stroke-width="1.2"/>
+  <rect x="28" y="136" width="4" height="90" rx="2" fill="#dc2626"/>
+  <text x="42" y="150" class="t card-t">1. Engine + Algorithm Fused → 16-Subclass Worker Explosion</text>
+  <text x="42" y="168" class="t card-b">EmbodiedFSDPActor spawns 16 subclasses (SAC, TD3, IQL, NFT, ART, RLT, Async*)</text>
+  <text x="42" y="184.5" class="t card-b">MultiStepRolloutWorker (~2k LOC) &amp; EnvWorker (~1.9k LOC) hardcode algo switches</text>
+  <text x="42" y="201.0" class="t card-b">BasePolicy.ForwardType bloats to 15 algorithm-specific enum values</text>
+  <rect x="28" y="246" width="542" height="106" rx="9" fill="#ffffff" stroke="#fecaca" stroke-width="1.2"/>
+  <rect x="28" y="254" width="4" height="90" rx="2" fill="#dc2626"/>
+  <text x="42" y="268" class="t card-t">2. Hardcoded Allowlists Defeat Registries &amp; Drop Extra Fields</text>
+  <text x="42" y="286" class="t card-b">huggingface_worker.py 16-model allowlist leaves external policies stuck in train mode</text>
+  <text x="42" y="302.5" class="t card-b">compute_values = (adv_type == &quot;gae&quot;) breaks custom Actor-Critic estimators</text>
+  <text x="42" y="319.0" class="t card-b">prepare_actor_step_batch drops extra:* columns before policy_loss runs</text>
+  <rect x="28" y="364" width="542" height="106" rx="9" fill="#ffffff" stroke="#fecaca" stroke-width="1.2"/>
+  <rect x="28" y="372" width="4" height="90" rx="2" fill="#dc2626"/>
+  <text x="42" y="386" class="t card-t">3. Stateful Monolith Config, Checkout Lock-In &amp; Silent Failures</text>
+  <text x="42" y="404" class="t card-b">rlinf/config.py (5,402 LOC) boots live Ray Cluster &amp; HF I/O during validation</text>
+  <text x="42" y="420.5" class="t card-b">examples/*.py owns core loss_type dispatch (excluded from wheel); 4× YAML drift</text>
+  <text x="42" y="437.0" class="t card-b">ext_module.py swallows ImportError / Exception as warnings instead of failing fast</text>
+  <line x1="590" y1="288" x2="646" y2="288" stroke="#0f766e" stroke-width="3" marker-end="url(#arr-teal)"/>
+  <rect x="590" y="252" width="56" height="24" rx="12" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="618" y="268" text-anchor="middle" class="t pill-t" fill="#0f766e">Shift</text>
+  <rect x="658" y="84" width="566" height="408" rx="12" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+  <path d="M 670 84 H 1212 Q 1224 84 1224 96 V 116 H 658 V 96 Q 658 84 670 84 Z" fill="#0f766e"/>
+  <text x="674" y="105" class="t band-hdr">Target (Library Mode): Capability Specs, Composition &amp; Open Batch</text>
+  <text x="1208" y="105" text-anchor="end" class="t band-sub">Zero Core Edits</text>
+  <rect x="670" y="128" width="542" height="92" rx="9" fill="#ffffff" stroke="#99f6e4" stroke-width="1.2"/>
+  <rect x="670" y="136" width="4" height="76" rx="2" fill="#1e40af"/>
+  <text x="684" y="150" class="t card-t">Step 1 · Auto-Discovery &amp; Pure Static Validation (0 Ray / 0 Network)</text>
+  <text x="684" y="168" class="t card-b">entry_points(&quot;rlinf.plugins&quot;) + pkg://rlinf.configs (fail-fast on load errors)</text>
+  <text x="684" y="184.5" class="t card-b">validate_cfg_static() delegates to ModelSpec / EnvConfigPolicy / PolicyLossSpec / RunnerSpec</text>
+  <line x1="941" y1="220" x2="941" y2="238" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <rect x="670" y="242" width="542" height="126" rx="9" fill="#ffffff" stroke="#5eead4" stroke-width="1.3"/>
+  <rect x="670" y="250" width="4" height="110" rx="2" fill="#0f766e"/>
+  <text x="684" y="263" class="t card-t">Step 2 · Generic Engine Worker Composed with Registered Algorithm Strategy</text>
+  <rect x="684" y="274" width="212" height="82" rx="7" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.1"/>
+  <text x="694" y="292" class="t card-t" style="font-size:11.6px;fill:#1e40af">Generic Engine Worker</text>
+  <text x="694" y="310" class="t card-m" style="font-size:10.3px">FSDP2 / Megatron shard &amp; offload</text>
+  <text x="694" y="326" class="t card-m" style="font-size:10.3px">WeightSyncer · Param-group optim</text>
+  <text x="694" y="342" class="t card-m" style="font-size:10.3px">RolloutBackend (#1932) · EnvServer</text>
+  <line x1="899" y1="315" x2="983" y2="315" stroke="#b45309" stroke-width="2" marker-start="url(#arr-amber-l)" marker-end="url(#arr-amber)"/>
+  <rect x="903" y="286" width="76" height="24" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="1.1"/>
+  <text x="941" y="302" text-anchor="middle" class="t pill-t" style="font-size:9.8px" fill="#9a3412">Open Batch</text>
+  <text x="941" y="331" text-anchor="middle" class="t card-m" style="font-size:9.6px;fill:#9a3412">extra:* kept</text>
+  <text x="941" y="344" text-anchor="middle" class="t card-m" style="font-size:9.6px;fill:#9a3412">per LossSpec</text>
+  <rect x="986" y="274" width="214" height="82" rx="7" fill="#fffbeb" stroke="#fde68a" stroke-width="1.1"/>
+  <text x="996" y="292" class="t card-t" style="font-size:11.6px;fill:#9a3412">Algorithm Strategy Plugin</text>
+  <text x="996" y="310" class="t card-m" style="font-size:10.3px">OnPolicy / OffPolicy / SFT / Distill</text>
+  <text x="996" y="326" class="t card-m" style="font-size:10.3px">AdvantageSpec + PolicyLossSpec</text>
+  <text x="996" y="342" class="t card-m" style="font-size:10.3px">ReplayBuffer + RolloutHook + Preset</text>
+  <line x1="941" y1="368" x2="941" y2="386" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <rect x="670" y="390" width="542" height="90" rx="9" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.2"/>
+  <rect x="670" y="398" width="4" height="74" rx="2" fill="#4338ca"/>
+  <text x="684" y="412" class="t card-t">Step 3 · BaseRunner + Callbacks (Symmetric Pull &amp; Push Entrypoints)</text>
+  <text x="684" y="430" class="t card-b">Pluggable MetricLogger / Checkpointer / Evaluator / EarlyStopper with zero runner drift</text>
+  <text x="684" y="446.5" class="t card-b">Drives rlinf train CLI, Python Trainer SDK, and #2170 serve_trainer Push Gateway alike</text>
+  <rect x="16" y="504" width="1208" height="42" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="32" y="529" class="t leg-hdr">LEGEND</text>
+  <rect x="98" y="518" width="13" height="13" rx="3" fill="#b91c1c"/>
+  <text x="118" y="529" class="t leg-t">Current Coupling &amp; Allowlists</text>
+  <rect x="363" y="518" width="13" height="13" rx="3" fill="#1e40af"/>
+  <text x="383" y="529" class="t leg-t">Plugin Spine / Generic Engines</text>
+  <rect x="628" y="518" width="13" height="13" rx="3" fill="#b45309"/>
+  <text x="648" y="529" class="t leg-t">Open Batch &amp; Algorithm Strategies</text>
+  <rect x="893" y="518" width="13" height="13" rx="3" fill="#4338ca"/>
+  <text x="913" y="529" class="t leg-t">Unified Runner &amp; Services</text>
+</svg>

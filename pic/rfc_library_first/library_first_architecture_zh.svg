@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 856" width="1240" height="856" role="img" aria-label="RLinf Library-First Architecture and Dual Integration Postures">
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#1e40af"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#15803d"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#5b21b6"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#b45309"/>
+    </marker>
+    <marker id="arr-amber-l" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 10 1.2 L 1.5 5 L 10 8.8 z" fill="#b45309"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", "Droid Sans Fallback", sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+      .fig-badge { font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .fig-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .fig-sub { font-size: 12px; fill: #475569; }
+      .band-hdr { font-size: 13.5px; font-weight: 700; fill: #ffffff; }
+      .band-sub { font-size: 11.5px; font-weight: 500; fill: #e2e8f0; }
+      .card-t { font-size: 12.8px; font-weight: 700; fill: #0f172a; }
+      .card-b { font-size: 11.2px; fill: #334155; }
+      .card-m { font-size: 10.5px; fill: #475569; }
+      .pill-t { font-size: 10.5px; font-weight: 700; }
+      .leg-hdr { font-size: 11px; font-weight: 700; fill: #475569; letter-spacing: 0.6px; }
+      .leg-t { font-size: 11.2px; font-weight: 500; fill: #334155; }
+    </style>
+  </defs>
+  <!-- Header Banner -->
+  <rect x="16" y="14" width="1208" height="58" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <rect x="28" y="25" width="70" height="36" rx="8" fill="#1e40af"/>
+  <text x="63" y="48" text-anchor="middle" class="t fig-badge">图 1</text>
+  <text x="112" y="40" class="t fig-title">RLinf 全栈库化（Library-First）四层架构与双接入姿态</text>
+  <text x="112" y="59" class="t fig-sub">以四层正交体系统一托管式 Pull（Python 库）与外部反推 Push（服务网关），共享同一分布式 RL 核心</text>
+  <rect x="16" y="84" width="614" height="152" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+  <path d="M 28 84 H 618 Q 630 84 630 96 V 116 H 16 V 96 Q 16 84 28 84 Z" fill="#15803d"/>
+  <text x="32" y="105" class="t band-hdr">姿态 A · Library-First（托管 Pull）</text>
+  <text x="614" y="105" text-anchor="end" class="t band-sub">pip install rlinf · 零源码克隆</text>
+  <rect x="28" y="126" width="141" height="98" rx="9" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.2"/>
+  <rect x="28" y="134" width="4" height="82" rx="2" fill="#15803d"/>
+  <text x="42" y="148" class="t card-t">L0 开箱即用</text>
+  <text x="42" y="166" class="t card-b">rlinf train CLI</text>
+  <text x="42" y="182.5" class="t card-b">内置 pkg:// 配置</text>
+  <text x="42" y="199.0" class="t card-b">无 git 仓库依赖</text>
+  <rect x="177" y="126" width="141" height="98" rx="9" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.2"/>
+  <rect x="177" y="134" width="4" height="82" rx="2" fill="#15803d"/>
+  <text x="191" y="148" class="t card-t">L1 装饰器插件</text>
+  <text x="191" y="166" class="t card-b">@register_* 注册</text>
+  <text x="191" y="182.5" class="t card-b">entry_points 发现</text>
+  <text x="191" y="199.0" class="t card-b">零核心代码修改</text>
+  <rect x="326" y="126" width="141" height="98" rx="9" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.2"/>
+  <rect x="326" y="134" width="4" height="82" rx="2" fill="#15803d"/>
+  <text x="340" y="148" class="t card-t">L2 Python SDK</text>
+  <text x="340" y="166" class="t card-b">Embodied/Agent/SFT</text>
+  <text x="340" y="182.5" class="t card-b">Trainer + Callback</text>
+  <text x="340" y="199.0" class="t card-b">20 行组合训练</text>
+  <rect x="475" y="126" width="141" height="98" rx="9" fill="#ffffff" stroke="#bbf7d0" stroke-width="1.2"/>
+  <rect x="475" y="134" width="4" height="82" rx="2" fill="#15803d"/>
+  <text x="489" y="148" class="t card-t">L3 底层原语直用</text>
+  <text x="489" y="166" class="t card-b">Cluster / Worker</text>
+  <text x="489" y="182.5" class="t card-b">Channel / Engine</text>
+  <text x="489" y="199.0" class="t card-b">自由编排新范式</text>
+  <rect x="646" y="84" width="578" height="152" rx="12" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"/>
+  <path d="M 658 84 H 1212 Q 1224 84 1224 96 V 116 H 646 V 96 Q 646 84 658 84 Z" fill="#5b21b6"/>
+  <text x="662" y="105" class="t band-hdr">姿态 B · Service-First（外部 Push · #2170）</text>
+  <text x="1208" y="105" text-anchor="end" class="t band-sub">rlinf.serve_trainer(...)</text>
+  <rect x="658" y="126" width="174" height="98" rx="9" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.2"/>
+  <rect x="658" y="134" width="4" height="82" rx="2" fill="#5b21b6"/>
+  <text x="672" y="148" class="t card-t">外部 Agent / Harness</text>
+  <text x="672" y="166" class="t card-b">Codex · Claude Code</text>
+  <text x="672" y="182.5" class="t card-b">OSWorld · OpenHands</text>
+  <text x="672" y="199.0" class="t card-b">RUA · 真机机器人池</text>
+  <rect x="856" y="126" width="152" height="98" rx="9" fill="#ffffff" stroke="#5eead4" stroke-width="1.2"/>
+  <rect x="856" y="134" width="4" height="82" rx="2" fill="#0f766e"/>
+  <text x="870" y="148" class="t card-t">rlinf-client</text>
+  <text x="870" y="166" class="t card-b">独立轻量 PyPI 包</text>
+  <text x="870" y="182.5" class="t card-b">零 torch / 零 Ray</text>
+  <text x="870" y="199.0" class="t card-b">httpx + 媒体上传</text>
+  <rect x="1032" y="126" width="180" height="98" rx="9" fill="#ffffff" stroke="#ddd6fe" stroke-width="1.2"/>
+  <rect x="1032" y="134" width="4" height="82" rx="2" fill="#5b21b6"/>
+  <text x="1046" y="148" class="t card-t">多协议 SessionServer</text>
+  <text x="1046" y="166" class="t card-b">/v1/chat/completions</text>
+  <text x="1046" y="182.5" class="t card-b">/v1/responses · /messages</text>
+  <text x="1046" y="199.0" class="t card-b">/media · /abandon_turns</text>
+  <line x1="834" y1="175" x2="852" y2="175" stroke="#5b21b6" stroke-width="2" marker-end="url(#arr-violet)"/>
+  <line x1="1010" y1="175" x2="1028" y2="175" stroke="#5b21b6" stroke-width="2" marker-end="url(#arr-violet)"/>
+  <line x1="323" y1="236" x2="323" y2="256" stroke="#15803d" stroke-width="2.2" marker-end="url(#arr-green)"/>
+  <line x1="935" y1="236" x2="935" y2="256" stroke="#5b21b6" stroke-width="2.2" marker-end="url(#arr-violet)"/>
+  <rect x="16" y="260" width="1208" height="136" rx="12" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.4"/>
+  <path d="M 28 260 H 1212 Q 1224 260 1224 272 V 292 H 16 V 272 Q 16 260 28 260 Z" fill="#4338ca"/>
+  <text x="32" y="281" class="t band-hdr">Layer 3 · 可组合工作流、统一 Runner 与可插拔运行时服务</text>
+  <text x="1208" y="281" text-anchor="end" class="t band-sub">EmbodiedTrainer · AgentTrainer · SFTTrainer · 统一 rlinf.train(...)</text>
+  <rect x="28" y="302" width="386" height="84" rx="9" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.2"/>
+  <rect x="28" y="310" width="4" height="68" rx="2" fill="#4338ca"/>
+  <text x="42" y="324" class="t card-t">统一 BaseRunner 生命周期</text>
+  <text x="42" y="342" class="t card-b">setup → rollout → update → eval → ckpt</text>
+  <text x="42" y="358.5" class="t card-b">收敛 17 个 Runner 的公共骨架与断点恢复</text>
+  <text x="42" y="375.0" class="t card-b">支持插入自定义 Filter / Verifier 阶段</text>
+  <rect x="427" y="302" width="386" height="84" rx="9" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.2"/>
+  <rect x="427" y="310" width="4" height="68" rx="2" fill="#4338ca"/>
+  <text x="441" y="324" class="t card-t">一等公民 Callback 钩子</text>
+  <text x="441" y="342" class="t card-b">on_step / on_rollout_end / on_before_update</text>
+  <text x="441" y="358.5" class="t card-b">on_after_update / on_eval_end / on_checkpoint</text>
+  <text x="441" y="375.0" class="t card-b">80% 科研控制流定制无需改 Runner 源码</text>
+  <rect x="826" y="302" width="386" height="84" rx="9" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.2"/>
+  <rect x="826" y="310" width="4" height="68" rx="2" fill="#4338ca"/>
+  <text x="840" y="324" class="t card-t">4 个独立可插拔基础服务</text>
+  <text x="840" y="342" class="t card-b">MetricLogger（@register_logger · 落盘配置）</text>
+  <text x="840" y="358.5" class="t card-b">Checkpointer（统一 .complete + 远端存储）</text>
+  <text x="840" y="375.0" class="t card-b">Evaluator &amp; EarlyStopper（任意指标 min/max）</text>
+  <line x1="300" y1="396" x2="300" y2="416" stroke="#475569" stroke-width="2.2" marker-end="url(#arr-slate)"/>
+  <line x1="940" y1="396" x2="940" y2="416" stroke="#475569" stroke-width="2.2" marker-end="url(#arr-slate)"/>
+  <rect x="16" y="420" width="1208" height="206" rx="12" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+  <path d="M 28 420 H 1212 Q 1224 420 1224 432 V 452 H 16 V 432 Q 16 420 28 420 Z" fill="#0f766e"/>
+  <text x="32" y="441" class="t band-hdr">Layer 2 · 领域契约、能力规格（*Spec）与引擎–算法解耦</text>
+  <text x="1208" y="441" text-anchor="end" class="t band-sub">组合替代继承 · 声明式 Spec 取代名称白名单</text>
+  <rect x="28" y="462" width="526" height="152" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1.3"/>
+  <text x="42" y="481" class="t card-t" fill="#0f766e">分布式执行引擎（只管系统力学，与具体算法解耦）</text>
+  <rect x="38" y="491" width="248" height="52" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="48" y="507" class="t card-t" style="font-size:11.3px">TrainingEngine</text>
+  <text x="48" y="523" class="t card-m" style="font-size:10.3px">FSDP2 / Megatron · Offload</text>
+  <text x="48" y="536" class="t card-m" style="font-size:10.3px">WeightSyncer · 参数组优化器</text>
+  <rect x="294" y="491" width="248" height="52" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="304" y="507" class="t card-t" style="font-size:11.3px">RolloutBackend (#1932)</text>
+  <text x="304" y="523" class="t card-m" style="font-size:10.3px">SGLang · vLLM · HF · PhyAI</text>
+  <text x="304" y="536" class="t card-m" style="font-size:10.3px">与模型实现正交可注册</text>
+  <rect x="38" y="550" width="248" height="52" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="48" y="566" class="t card-t" style="font-size:11.3px">rlinf.envs (#2067/#2118)</text>
+  <text x="48" y="582" class="t card-m" style="font-size:10.3px">EnvServer / EnvClient</text>
+  <text x="48" y="595" class="t card-m" style="font-size:10.3px">Sandbox · EnvRegistry</text>
+  <rect x="222" y="554" width="58" height="15" rx="7.5" fill="#dcfce7"/>
+  <text x="251.0" y="564.5" text-anchor="middle" class="t pill-t" style="font-size:9px" fill="#15803d">已合入 ✓</text>
+  <rect x="294" y="550" width="248" height="52" rx="7" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="304" y="566" class="t card-t" style="font-size:11.3px">rlinf.robotics</text>
+  <text x="304" y="582" class="t card-m" style="font-size:10.3px">RobotPart · Connection</text>
+  <text x="304" y="595" class="t card-m" style="font-size:10.3px">本地/远程透明部署</text>
+  <rect x="478" y="554" width="58" height="15" rx="7.5" fill="#dcfce7"/>
+  <text x="507.0" y="564.5" text-anchor="middle" class="t pill-t" style="font-size:9px" fill="#15803d">已合入 ✓</text>
+  <line x1="558" y1="538" x2="578" y2="538" stroke="#b45309" stroke-width="2" marker-start="url(#arr-amber-l)" marker-end="url(#arr-amber)"/>
+  <rect x="580" y="500" width="84" height="76" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.4"/>
+  <text x="622" y="520" text-anchor="middle" class="t pill-t" fill="#9a3412">能力契约</text>
+  <text x="622" y="535" text-anchor="middle" class="t pill-t" fill="#9a3412">*Spec 与</text>
+  <text x="622" y="550" text-anchor="middle" class="t pill-t" fill="#9a3412">开放 Batch</text>
+  <text x="622" y="565" text-anchor="middle" class="t pill-t" fill="#9a3412">(extra:*)</text>
+  <line x1="666" y1="538" x2="684" y2="538" stroke="#b45309" stroke-width="2" marker-start="url(#arr-amber-l)" marker-end="url(#arr-amber)"/>
+  <rect x="688" y="462" width="524" height="152" rx="10" fill="#ffffff" stroke="#fdba74" stroke-width="1.3"/>
+  <text x="702" y="481" class="t card-t" fill="#9a3412">可插拔领域策略与算子（纯 ML 逻辑，零 Ray / FSDP 样板）</text>
+  <rect x="698" y="491" width="247" height="52" rx="7" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+  <text x="708" y="507" class="t card-t" style="font-size:11.3px">ModelSpec 与精简 Protocol</text>
+  <text x="708" y="523" class="t card-m" style="font-size:10.3px">瘦身 BasePolicy · rollout_input_style</text>
+  <text x="708" y="536" class="t card-m" style="font-size:10.3px">SFT loader · wrap / LoRA 钩子</text>
+  <rect x="953" y="491" width="247" height="52" rx="7" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+  <text x="963" y="507" class="t card-t" style="font-size:11.3px">Algorithm 策略 + AlgoPreset</text>
+  <text x="963" y="523" class="t card-m" style="font-size:10.3px">OnPolicy / OffPolicy / SFT / Distill</text>
+  <text x="963" y="536" class="t card-m" style="font-size:10.3px">收编 16 个 EmbodiedFSDPActor 子类</text>
+  <rect x="698" y="550" width="247" height="52" rx="7" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+  <text x="708" y="566" class="t card-t" style="font-size:11.3px">Advantage / Loss / Reward</text>
+  <text x="708" y="582" class="t card-m" style="font-size:10.3px">AdvantageSpec · PolicyLossSpec</text>
+  <text x="708" y="595" class="t card-m" style="font-size:10.3px">LossAggSpec · RewardModel 注册</text>
+  <rect x="953" y="550" width="247" height="52" rx="7" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+  <text x="963" y="566" class="t card-t" style="font-size:11.3px">Data 与流程扩展点</text>
+  <text x="963" y="582" class="t card-m" style="font-size:10.3px">Dataset · ReplayBuffer · RolloutHook</text>
+  <text x="963" y="595" class="t card-m" style="font-size:10.3px">EnvWrapper · AgenticTokenizer</text>
+  <line x1="220" y1="626" x2="220" y2="646" stroke="#1e40af" stroke-width="2.2" marker-end="url(#arr-navy)"/>
+  <line x1="620" y1="626" x2="620" y2="646" stroke="#1e40af" stroke-width="2.2" marker-end="url(#arr-navy)"/>
+  <line x1="1020" y1="626" x2="1020" y2="646" stroke="#1e40af" stroke-width="2.2" marker-end="url(#arr-navy)"/>
+  <rect x="16" y="650" width="1208" height="138" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+  <path d="M 28 650 H 1212 Q 1224 650 1224 662 V 682 H 16 V 662 Q 16 650 28 650 Z" fill="#1e40af"/>
+  <text x="32" y="671" class="t band-hdr">Layer 1 · 核心运行时、统一插件底座与轻量化打包</text>
+  <text x="1208" y="671" text-anchor="end" class="t band-sub">零导入副作用 · 纯离线静态校验 · 可嵌入调度</text>
+  <rect x="28" y="692" width="386" height="84" rx="9" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"/>
+  <rect x="28" y="700" width="4" height="68" rx="2" fill="#1e40af"/>
+  <text x="42" y="714" class="t card-t">统一插件底座 (rlinf.registry)</text>
+  <text x="42" y="732" class="t card-b">通用 Registry[T, SpecT] + 惰性内置加载</text>
+  <text x="42" y="748.5" class="t card-b">entry_points(&quot;rlinf.plugins&quot;) 自动发现</text>
+  <text x="42" y="765.0" class="t card-b">Fail-Fast ext_module + Cluster py_modules 同步</text>
+  <rect x="427" y="692" width="386" height="84" rx="9" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"/>
+  <rect x="427" y="700" width="4" height="68" rx="2" fill="#1e40af"/>
+  <text x="441" y="714" class="t card-t">两阶段配置与无源码打包</text>
+  <text x="441" y="732" class="t card-b">Stage 1: validate_cfg_static()（0 Ray / 0 HF）</text>
+  <text x="441" y="748.5" class="t card-b">Stage 2: resolve_runtime_cfg() 运行时解析</text>
+  <text x="441" y="765.0" class="t card-b">随包分发 pkg://rlinf.configs + 精简依赖分层</text>
+  <rect x="826" y="692" width="386" height="84" rx="9" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.2"/>
+  <rect x="826" y="700" width="4" height="68" rx="2" fill="#1e40af"/>
+  <text x="840" y="714" class="t card-t">可嵌入调度底座 (rlinf.scheduler)</text>
+  <rect x="1146" y="701" width="56" height="18" rx="9" fill="#dcfce7"/>
+  <text x="1174.0" y="713.5" text-anchor="middle" class="t pill-t" fill="#15803d">已合入 ✓</text>
+  <text x="840" y="732" class="t card-b">Cluster 支持复用外部 Ray · 可选非致命信号</text>
+  <text x="840" y="748.5" class="t card-b">WorkerGroup · Channel · 零拷贝 Transport</text>
+  <text x="840" y="765.0" class="t card-b">原生 Python dict / list / dataclass 配置兼容</text>
+  <rect x="16" y="800" width="1208" height="42" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="32" y="825" class="t leg-hdr">图例</text>
+  <rect x="98" y="814" width="13" height="13" rx="3" fill="#15803d"/>
+  <text x="118" y="825" class="t leg-t">托管 Pull SDK</text>
+  <rect x="243" y="814" width="13" height="13" rx="3" fill="#5b21b6"/>
+  <text x="263" y="825" class="t leg-t">外部 Push / 工作流</text>
+  <rect x="388" y="814" width="13" height="13" rx="3" fill="#0f766e"/>
+  <text x="408" y="825" class="t leg-t">引擎层与已落地支柱</text>
+  <rect x="533" y="814" width="13" height="13" rx="3" fill="#b45309"/>
+  <text x="553" y="825" class="t leg-t">能力契约与策略</text>
+  <rect x="678" y="814" width="13" height="13" rx="3" fill="#1e40af"/>
+  <text x="698" y="825" class="t leg-t">核心底座与插件</text>
+  <rect x="823" y="812" width="58" height="17" rx="8.5" fill="#dcfce7"/>
+  <text x="852" y="824" text-anchor="middle" class="t pill-t" style="font-size:9.5px" fill="#15803d">已合入 ✓</text>
+  <text x="889" y="825" class="t leg-t">main@b3b3af943 已具备</text>
+</svg>

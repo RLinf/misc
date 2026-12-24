@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 578" width="1240" height="578" role="img" aria-label="Phased Delivery Roadmap and Cross-RFC Alignment">
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#1e40af"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#15803d"/>
+    </marker>
+    <marker id="arr-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#5b21b6"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.2 L 8.5 5 L 0 8.8 z" fill="#b45309"/>
+    </marker>
+    <marker id="arr-amber-l" viewBox="0 0 10 10" refX="1.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 10 1.2 L 1.5 5 L 10 8.8 z" fill="#b45309"/>
+    </marker>
+    <style>
+      .t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", "Droid Sans Fallback", sans-serif; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+      .fig-badge { font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .fig-title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .fig-sub { font-size: 12px; fill: #475569; }
+      .band-hdr { font-size: 13.5px; font-weight: 700; fill: #ffffff; }
+      .band-sub { font-size: 11.5px; font-weight: 500; fill: #e2e8f0; }
+      .card-t { font-size: 12.8px; font-weight: 700; fill: #0f172a; }
+      .card-b { font-size: 11.2px; fill: #334155; }
+      .card-m { font-size: 10.5px; fill: #475569; }
+      .pill-t { font-size: 10.5px; font-weight: 700; }
+      .leg-hdr { font-size: 11px; font-weight: 700; fill: #475569; letter-spacing: 0.6px; }
+      .leg-t { font-size: 11.2px; font-weight: 500; fill: #334155; }
+    </style>
+  </defs>
+  <!-- Header Banner -->
+  <rect x="16" y="14" width="1208" height="58" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <rect x="28" y="25" width="70" height="36" rx="8" fill="#1e40af"/>
+  <text x="63" y="48" text-anchor="middle" class="t fig-badge">图 3</text>
+  <text x="112" y="40" class="t fig-title">分阶段演进路线（P0 → P3）与跨 RFC 协同矩阵</text>
+  <text x="112" y="59" class="t fig-sub">增量 Strangler Fig 迁移不冻结主干：串联 #2067/#2118（已合入）、#2111、#1932 与 #2170 并保持接口对齐</text>
+  <rect x="16" y="84" width="1208" height="426" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.3"/>
+  <rect x="32" y="98" width="274" height="28" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="169.0" y="116.5" text-anchor="middle" class="t card-t" style="font-size:11.6px;fill:#334155">Wave 1 · P0 地基与止血（2–4 周）</text>
+  <rect x="332" y="98" width="274" height="28" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="469.0" y="116.5" text-anchor="middle" class="t card-t" style="font-size:11.6px;fill:#334155">Wave 2 · P1 契约与脱离源码（4–6 周）</text>
+  <rect x="632" y="98" width="274" height="28" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="769.0" y="116.5" text-anchor="middle" class="t card-t" style="font-size:11.6px;fill:#334155">Wave 3 · P2 引擎/算法解耦（6–8 周）</text>
+  <rect x="932" y="98" width="274" height="28" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="1069.0" y="116.5" text-anchor="middle" class="t card-t" style="font-size:11.6px;fill:#334155">Wave 4 · P3 控制流与 SDK（4–6 周）</text>
+  <rect x="32" y="140" width="274" height="156" rx="11" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+  <path d="M 43 140 H 295 Q 306 140 306 151 V 170 H 32 V 151 Q 32 140 43 140 Z" fill="#1e40af"/>
+  <text x="44" y="160" class="t band-hdr" style="font-size:12px">P0 · 插件底座与清债</text>
+  <rect x="209" y="146" width="87" height="18" rx="9" fill="#ffffff"/>
+  <text x="252.5" y="158.5" text-anchor="middle" class="t pill-t" style="font-size:9.3px" fill="#1e40af">NEXT · #2111</text>
+  <text x="44" y="190" class="t card-t" style="font-size:12.4px">统一注册表与消除导入污染</text>
+  <text x="44" y="210" class="t card-b" style="font-size:11px">• 抽离 rlinf/registry + entry_points</text>
+  <text x="44" y="229" class="t card-b" style="font-size:11px">• ext_module Fail-Fast + 清理副作用</text>
+  <text x="44" y="248" class="t card-b" style="font-size:11px">• 修 16 模型 eval / compute_values Bug</text>
+  <text x="44" y="267" class="t card-b" style="font-size:11px">• 补齐 reward / optim / syncer 注册口</text>
+  <rect x="332" y="140" width="274" height="156" rx="11" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+  <path d="M 343 140 H 595 Q 606 140 606 151 V 170 H 332 V 151 Q 332 140 343 140 Z" fill="#0f766e"/>
+  <text x="344" y="160" class="t band-hdr" style="font-size:12px">P1 · 契约与脱离源码</text>
+  <rect x="497" y="146" width="99" height="18" rx="9" fill="#ffffff"/>
+  <text x="546.5" y="158.5" text-anchor="middle" class="t pill-t" style="font-size:9.3px" fill="#0f766e">IN RFC · #2111</text>
+  <text x="344" y="190" class="t card-t" style="font-size:12.4px">能力 Spec、开放 Batch 与随包配置</text>
+  <text x="344" y="210" class="t card-b" style="font-size:11px">• Model/Loss/RunnerSpec 清零白名单</text>
+  <text x="344" y="229" class="t card-b" style="font-size:11px">• 保留 extra:* 直达 policy_loss</text>
+  <text x="344" y="248" class="t card-b" style="font-size:11px">• 拆分 validate_cfg_static()（0 Ray）</text>
+  <text x="344" y="267" class="t card-b" style="font-size:11px">• pkg://rlinf.configs + 无源码 CLI</text>
+  <rect x="632" y="140" width="274" height="156" rx="11" fill="#fff7ed" stroke="#fdba74" stroke-width="1.4"/>
+  <path d="M 643 140 H 895 Q 906 140 906 151 V 170 H 632 V 151 Q 632 140 643 140 Z" fill="#b45309"/>
+  <text x="644" y="160" class="t band-hdr" style="font-size:12px">P2 · 引擎与算法解耦</text>
+  <rect x="791" y="146" width="105" height="18" rx="9" fill="#ffffff"/>
+  <text x="843.5" y="158.5" text-anchor="middle" class="t pill-t" style="font-size:9.3px" fill="#b45309">PLANNED · #1932</text>
+  <text x="644" y="190" class="t card-t" style="font-size:12.4px">组合替代继承，拆解 God-Workers</text>
+  <text x="644" y="210" class="t card-b" style="font-size:11px">• TrainingEngine + Algorithm 策略组合</text>
+  <text x="644" y="229" class="t card-b" style="font-size:11px">• 收编 16 个 Actor 子类与多 SFT Worker</text>
+  <text x="644" y="248" class="t card-b" style="font-size:11px">• 瘦身 BasePolicy Protocol + RolloutHook</text>
+  <text x="644" y="267" class="t card-b" style="font-size:11px">• 统一 WeightSyncer &amp; RolloutBackend</text>
+  <rect x="932" y="140" width="274" height="156" rx="11" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+  <path d="M 943 140 H 1195 Q 1206 140 1206 151 V 170 H 932 V 151 Q 932 140 943 140 Z" fill="#15803d"/>
+  <text x="944" y="160" class="t band-hdr" style="font-size:12px">P3 · 编排 SDK 与门禁</text>
+  <rect x="1128" y="146" width="68" height="18" rx="9" fill="#ffffff"/>
+  <text x="1162.0" y="158.5" text-anchor="middle" class="t pill-t" style="font-size:9.3px" fill="#15803d">PLANNED</text>
+  <text x="944" y="190" class="t card-t" style="font-size:12.4px">统一 Runner、Python SDK 与防退化</text>
+  <text x="944" y="210" class="t card-b" style="font-size:11px">• BaseRunner + Callback + 4 独立服务</text>
+  <text x="944" y="229" class="t card-b" style="font-size:11px">• 冻结 rlinf/__init__ + 可嵌入 Cluster</text>
+  <text x="944" y="248" class="t card-b" style="font-size:11px">• Embodied/Agent/SFTTrainer + train()</text>
+  <text x="944" y="267" class="t card-b" style="font-size:11px">• Out-of-Tree Wheel CI + 白名单棘轮</text>
+  <line x1="306" y1="218" x2="328" y2="218" stroke="#1e40af" stroke-width="2.2" marker-end="url(#arr-navy)"/>
+  <line x1="606" y1="218" x2="628" y2="218" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr-teal)"/>
+  <line x1="906" y1="218" x2="928" y2="218" stroke="#b45309" stroke-width="2.2" marker-end="url(#arr-amber)"/>
+  <rect x="32" y="338" width="274" height="154" rx="11" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.4"/>
+  <path d="M 43 338 H 295 Q 306 338 306 349 V 368 H 32 V 349 Q 32 338 43 338 Z" fill="#0f766e"/>
+  <text x="44" y="358" class="t band-hdr" style="font-size:12px">已落地支柱 · 环境/硬件</text>
+  <rect x="197" y="344" width="99" height="18" rx="9" fill="#ffffff"/>
+  <text x="246.5" y="356.5" text-anchor="middle" class="t pill-t" style="font-size:9.3px" fill="#0f766e">LANDED · #2067</text>
+  <text x="44" y="388" class="t card-t" style="font-size:12.4px">库化样板（main@b3b3af943）</text>
+  <text x="44" y="408" class="t card-b" style="font-size:11px">• EnvRegistry + entry_points(&quot;rlinf.envs&quot;)</text>
+  <text x="44" y="427" class="t card-b" style="font-size:11px">• EnvServer / EnvClient / Sandbox (#2161)</text>
+  <text x="44" y="446" class="t card-b" style="font-size:11px">• rlinf.robotics 部件组合与延迟连接</text>
+  <text x="44" y="465" class="t card-b" style="font-size:11px">• rlinf.scheduler 惰性公开 API 门面</text>
+  <rect x="332" y="338" width="274" height="154" rx="11" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"/>
+  <path d="M 343 338 H 595 Q 606 338 606 349 V 368 H 332 V 349 Q 332 338 343 338 Z" fill="#5b21b6"/>
+  <text x="344" y="358" class="t band-hdr" style="font-size:12px">#2170 PR 1 &amp; PR 3</text>
+  <rect x="509" y="344" width="87" height="18" rx="9" fill="#ffffff"/>
+  <text x="552.5" y="356.5" text-anchor="middle" class="t pill-t" style="font-size:9.3px" fill="#5b21b6">OPEN · #2171</text>
+  <text x="344" y="388" class="t card-t" style="font-size:12.4px">黑盒 SessionServer 多协议底座</text>
+  <text x="344" y="408" class="t card-b" style="font-size:11px">• PR #2171: /media、abandon/masked_turns</text>
+  <text x="344" y="427" class="t card-b" style="font-size:11px">• assembly.py 先还原再过滤 + task_reward</text>
+  <text x="344" y="446" class="t card-b" style="font-size:11px">• PR 3: /v1/responses 与 /v1/messages</text>
+  <text x="344" y="465" class="t card-b" style="font-size:11px">• 与顶层 SDK 解耦，可直接独立合入</text>
+  <rect x="632" y="338" width="274" height="154" rx="11" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"/>
+  <path d="M 643 338 H 895 Q 906 338 906 349 V 368 H 632 V 349 Q 632 338 643 338 Z" fill="#5b21b6"/>
+  <text x="644" y="358" class="t band-hdr" style="font-size:12px">#2170 PR 2（对齐版）</text>
+  <rect x="828" y="344" width="68" height="18" rx="9" fill="#ffffff"/>
+  <text x="862.0" y="356.5" text-anchor="middle" class="t pill-t" style="font-size:9.3px" fill="#5b21b6">ALIGNED</text>
+  <text x="644" y="388" class="t card-t" style="font-size:12.4px">Agent Python SDK 与预设对齐</text>
+  <text x="644" y="408" class="t card-b" style="font-size:11px">• rlinf.agents.AgentTrainer + AlgoPreset</text>
+  <text x="644" y="427" class="t card-b" style="font-size:11px">• 不独占顶层 rlinf.train 与 register_algo</text>
+  <text x="644" y="446" class="t card-b" style="font-size:11px">• 复用 pkg://rlinf.configs 规范最小预设</text>
+  <text x="644" y="465" class="t card-b" style="font-size:11px">• 打通 extra_fields_train 到自定义 loss</text>
+  <rect x="932" y="338" width="274" height="154" rx="11" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.4"/>
+  <path d="M 943 338 H 1195 Q 1206 338 1206 349 V 368 H 932 V 349 Q 932 338 943 338 Z" fill="#5b21b6"/>
+  <text x="944" y="358" class="t band-hdr" style="font-size:12px">#2170 PR 4 · Push 网关</text>
+  <rect x="1128" y="344" width="68" height="18" rx="9" fill="#ffffff"/>
+  <text x="1162.0" y="356.5" text-anchor="middle" class="t pill-t" style="font-size:9.3px" fill="#5b21b6">PLANNED</text>
+  <text x="944" y="388" class="t card-t" style="font-size:12.4px">外部 Harness 服务化接入姿态</text>
+  <text x="944" y="408" class="t card-b" style="font-size:11px">• rlinf.serve_trainer(...) 在线训练服务</text>
+  <text x="944" y="427" class="t card-b" style="font-size:11px">• 独立零 torch/Ray 轻包 rlinf-client</text>
+  <text x="944" y="446" class="t card-b" style="font-size:11px">• 与 EnvClient 对齐轻量 HTTP/media 约定</text>
+  <text x="944" y="465" class="t card-b" style="font-size:11px">• 对接 OSWorld / OpenHands / 真机集群</text>
+  <line x1="169" y1="338" x2="169" y2="300" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <rect x="115" y="308" width="108" height="20" rx="10" fill="#f0fdfa" stroke="#5eead4" stroke-width="1"/>
+  <text x="169" y="321.5" text-anchor="middle" class="t pill-t" style="font-size:9.5px" fill="#0f766e">模式复用</text>
+  <line x1="606" y1="415" x2="628" y2="415" stroke="#5b21b6" stroke-width="2.2" marker-end="url(#arr-violet)"/>
+  <line x1="906" y1="415" x2="928" y2="415" stroke="#5b21b6" stroke-width="2.2" marker-end="url(#arr-violet)"/>
+  <path d="M 555 296 L 555 312 Q 555 317 562 317 L 762 317 Q 769 317 769 322 L 769 334" fill="none" stroke="#5b21b6" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr-violet)"/>
+  <rect x="600" y="307" width="132" height="20" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="666" y="320.5" text-anchor="middle" class="t pill-t" style="font-size:9.5px" fill="#5b21b6">Preset / extra:* 对齐</text>
+  <line x1="1069" y1="296" x2="1069" y2="334" stroke="#15803d" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr-green)"/>
+  <rect x="1008" y="306" width="122" height="20" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+  <text x="1069" y="319.5" text-anchor="middle" class="t pill-t" style="font-size:9.5px" fill="#15803d">SDK / 打包收敛</text>
+  <rect x="16" y="522" width="1208" height="42" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="32" y="547" class="t leg-hdr">图例</text>
+  <rect x="94" y="536" width="13" height="13" rx="3" fill="#1e40af"/>
+  <text x="114" y="547" class="t leg-t">P0 插件底座</text>
+  <rect x="250" y="536" width="13" height="13" rx="3" fill="#0f766e"/>
+  <text x="270" y="547" class="t leg-t">已落地支柱 / P1 契约</text>
+  <rect x="406" y="536" width="13" height="13" rx="3" fill="#b45309"/>
+  <text x="426" y="547" class="t leg-t">P2 引擎解耦</text>
+  <rect x="562" y="536" width="13" height="13" rx="3" fill="#15803d"/>
+  <text x="582" y="547" class="t leg-t">P3 SDK 与门禁</text>
+  <rect x="718" y="536" width="13" height="13" rx="3" fill="#5b21b6"/>
+  <text x="738" y="547" class="t leg-t">#2170 Agentic 并行轨</text>
+  <line x1="874" y1="543" x2="900" y2="543" stroke="#475569" stroke-width="2.2" marker-end="url(#arr-slate)"/>
+  <text x="908" y="547" class="t leg-t">强依赖</text>
+  <line x1="966" y1="543" x2="992" y2="543" stroke="#5b21b6" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arr-violet)"/>
+  <text x="1000" y="547" class="t leg-t">接口对齐</text>
+</svg>
