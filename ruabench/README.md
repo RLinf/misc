@@ -1,6 +1,6 @@
 # RUABench README media
 
-These 33 files come from [`RLinf/RUABench` at `9c16f6705de67b7158529cf4c1173cfdc70cc189`](https://github.com/RLinf/RUABench/tree/9c16f6705de67b7158529cf4c1173cfdc70cc189/docs/readme_assets).
+These 37 files come from [`RLinf/RUABench` at `136e2f3a9f2f96f3555da96b5bf4e19ed114d116`](https://github.com/RLinf/RUABench/tree/136e2f3a9f2f96f3555da96b5bf4e19ed114d116/docs/readme_assets).
 The archive preserves the original filenames and file contents from `docs/readme_assets/`.
 
 | Directory | Contents | Files |
@@ -8,7 +8,7 @@ The archive preserves the original filenames and file contents from `docs/readme
 | [Logo and taglines](readme/logo-and-taglines/) | RUABench logo and English and Chinese taglines in light and dark variants | 6 |
 | [Institution logos](readme/institution-logos/) | Light and dark affiliation banners | 2 |
 | [Paper figures](readme/paper-figures/) | Both overview variants and `skills_fig4-dark.png`, which neither source README references | 3 |
-| Release news • [English](readme/release-news/en/) • [简体中文](readme/release-news/zh-CN/) | Three news items per language in light and dark variants | 12 |
+| Release news • [English](readme/release-news/en/) • [简体中文](readme/release-news/zh-CN/) | Four news items per language in light and dark variants | 16 |
 | Robot task GIFs • [English](readme/robot-task-gifs/en/) • [简体中文](readme/robot-task-gifs/zh-CN/) | Four task previews per language | 8 |
 | [Latency and timing GIFs](readme/latency-and-timing-gifs/) | Latency demonstration and timing modes | 2 |
 
