@@ -2,7 +2,7 @@
 
 | Folder | Contents | Example |
 | --- | --- | --- |
-| [readme/](readme/) | Logos, taglines and figures | `overview-light.png` |
+| [images/](readme/images/) | Logos, taglines and figures | `overview-light.png` |
 | [news/](readme/news/) | Release announcements | `paper-zh-dark.svg` |
 | [demo/](readme/demo/) | Robot tasks and timing GIFs | `coffee-en.gif` |
 
