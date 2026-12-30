@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 266" width="960" height="266">
+  <defs>
+    <linearGradient id="fade-inf-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#64748b" stop-opacity="0.95"/>
+      <stop offset="58%" stop-color="#64748b" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#64748b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="track-fade-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#21262d" stop-opacity="1"/>
+      <stop offset="72%" stop-color="#21262d" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#21262d" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="958" height="264" rx="13" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="24" y="31" fill="#ef4444" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" letter-spacing="0.7">SAME AGENT · SAME THOUGHT · FOUR CLOCKS</text>
+  <text x="936" y="31" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600">200 Hz Physics / 20 Hz Control</text>
+  <line x1="24" y1="45" x2="936" y2="45" stroke="#262c36" stroke-width="1"/>
+  <text x="188" y="64" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600">Wall Budget / 1s Sim</text>
+  <text x="24" y="96" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="700">Offline</text>
+  <rect x="188" y="85" width="120" height="12" rx="6" fill="url(#track-fade-dark)"/>
+  <rect x="188" y="85" width="120" height="12" rx="6" fill="url(#fade-inf-dark)"/>
+  <path d="M 324.0,91.0 C 326.8,86.2 334.0,86.2 334.0,91.0 C 334.0,95.8 326.8,95.8 324.0,91.0 C 321.2,86.2 314.0,86.2 314.0,91.0 C 314.0,95.8 321.2,95.8 324.0,91.0 Z" fill="none" stroke="#cbd5e1" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="352" y="96" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">Paused</text>
+  <text x="420" y="96" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">Unbounded</text>
+  <text x="512" y="96" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="500">Upper-bound capability with zero latency penalty</text>
+  <text x="24" y="141" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="700">Online-Slow</text>
+  <rect x="188" y="130" width="148" height="12" rx="6" fill="#21262d"/>
+  <rect x="188" y="130" width="106.6" height="12" rx="6" fill="#64748b"/>
+  <text x="352" y="141" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">0.125×</text>
+  <text x="420" y="141" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">8 s / 1s</text>
+  <text x="512" y="141" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="500">Deliberative VLMs &amp; agents under generous slack</text>
+  <text x="24" y="186" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="700">Online-Medium</text>
+  <rect x="188" y="175" width="148" height="12" rx="6" fill="#21262d"/>
+  <rect x="188" y="175" width="65.1" height="12" rx="6" fill="#64748b"/>
+  <text x="352" y="186" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">0.25×</text>
+  <text x="420" y="186" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">4 s / 1s</text>
+  <text x="512" y="186" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="500">Mid-rate planning loops &amp; visuomotor chunk policies</text>
+  <rect x="12" y="207" width="936" height="38" rx="9" fill="#241417"/>
+  <text x="24" y="231" fill="#ef4444" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14.5" font-weight="700">Online-Real-Time</text>
+  <rect x="188" y="220" width="148" height="12" rx="6" fill="#21262d"/>
+  <rect x="188" y="220" width="25.2" height="12" rx="6" fill="#ef4444"/>
+  <text x="352" y="231" fill="#ef4444" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5" font-weight="700">1.0×</text>
+  <text x="420" y="231" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">1 s / 1s</text>
+  <text x="512" y="231" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="600">Strict real-time closed-loop control synced with wall time</text>
+</svg>

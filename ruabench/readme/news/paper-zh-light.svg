@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 50" width="960" height="50">
+  <defs>
+    <clipPath id="nc-zh-1-light">
+      <rect x="1" y="1" width="958" height="48" rx="10"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#nc-zh-1-light)">
+    <rect x="0" y="0" width="960" height="50" fill="#fef2f2"/>
+    <rect x="16" y="12" width="88" height="26" rx="6" fill="#b91c1c"/>
+    <text x="60.0" y="29.5" text-anchor="middle" fill="#ffffff" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700">2026/12</text>
+    <text x="122" y="30.5" fill="#18181b" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="500">正式发布 RUABench 论文（arXiv:2612.25287）。</text>
+    <text x="938" y="30.5" text-anchor="end" fill="#b91c1c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="700">↗</text>
+  </g>
+  <rect x="1" y="1" width="958" height="48" rx="10" fill="none" stroke="#fecaca" stroke-width="1.2"/>
+</svg>
